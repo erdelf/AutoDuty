@@ -178,8 +178,16 @@ public static class ADLogging
         private static readonly Dictionary<string, LogEntry> recentLogs          = []; // Track recent logs for time-window matching
         private const           int                          MaxLogCount         = 1000;
         private static readonly TimeSpan                     consolidationWindow = TimeSpan.FromMilliseconds(500); // Merge duplicates
+        private static readonly object                       sync                = new(); // Guards logs and recentLogs
 
-        public static IReadOnlyList<LogEntry> Logs => logs.AsReadOnly();
+        public static IReadOnlyList<LogEntry> Logs
+        {
+            get
+            {
+                lock (sync)
+                    return [.. logs];
+            }
+        }
 
         public static void Log(LogLevel level, string message, string? category = null)
         {
@@ -187,50 +195,53 @@ public static class ADLogging
             string   key = $"{level}|{category ?? ""}|{message}";
             DateTime now = DateTime.Now;
 
-            // Check if we have this exact log recently (within consolidation window)
-            if (recentLogs.TryGetValue(key, out LogEntry? recentLog))
+            lock (sync)
             {
-                TimeSpan timeSinceLastOccurrence = now - recentLog.LastOccurrence;
+                // Check if we have this exact log recently (within consolidation window)
+                if (recentLogs.TryGetValue(key, out LogEntry? recentLog))
+                {
+                    TimeSpan timeSinceLastOccurrence = now - recentLog.LastOccurrence;
 
-                // If it happened recently, just increment the counter
-                if (timeSinceLastOccurrence <= consolidationWindow)
-                {
-                    recentLog.Count++;
-                    recentLog.LastOccurrence = now;
-                    return; // Don't add a new entry
+                    // If it happened recently, just increment the counter
+                    if (timeSinceLastOccurrence <= consolidationWindow)
+                    {
+                        recentLog.Count++;
+                        recentLog.LastOccurrence = now;
+                        return; // Don't add a new entry
+                    }
+                    else
+                    {
+                        // Too old, this is a new burst
+                        recentLogs.Remove(key);
+                    }
                 }
-                else
+
+                // Check if the LAST log entry is identical (for consecutive duplicates)
+                if (logs.Count > 0)
                 {
-                    // Too old, this is a new burst
-                    recentLogs.Remove(key);
+                    LogEntry lastLog = logs[^1];
+
+                    if (lastLog.GetKey() == key)
+                    {
+                        lastLog.Count++;
+                        lastLog.LastOccurrence = now;
+                        recentLogs[key]        = lastLog; // Update recent tracker
+                        return;
+                    }
                 }
+
+                // New unique entry
+                LogEntry newLog = new(level, message, category);
+                logs.Add(newLog);
+                recentLogs[key] = newLog;
+
+                // Cleanup old entries from recent logs dictionary (older than window)
+                CleanupRecentLogs(now);
+
+                // Prune old logs
+                if (logs.Count > MaxLogCount)
+                    logs.RemoveAt(0);
             }
-
-            // Check if the LAST log entry is identical (for consecutive duplicates)
-            if (logs.Count > 0)
-            {
-                LogEntry lastLog = logs[^1];
-
-                if (lastLog.GetKey() == key)
-                {
-                    lastLog.Count++;
-                    lastLog.LastOccurrence = now;
-                    recentLogs[key]        = lastLog; // Update recent tracker
-                    return;
-                }
-            }
-
-            // New unique entry
-            LogEntry newLog = new(level, message, category);
-            logs.Add(newLog);
-            recentLogs[key] = newLog;
-
-            // Cleanup old entries from recent logs dictionary (older than window)
-            CleanupRecentLogs(now);
-
-            // Prune old logs
-            if (logs.Count > MaxLogCount)
-                logs.RemoveAt(0);
         }
 
         private static void CleanupRecentLogs(DateTime now)
@@ -249,14 +260,21 @@ public static class ADLogging
 
         public static void Clear()
         {
-            logs.Clear();
-            recentLogs.Clear();
+            lock (sync)
+            {
+                logs.Clear();
+                recentLogs.Clear();
+            }
         }
 
         public static void CopyToClipboard()
         {
             StringBuilder sb = new();
-            foreach (LogEntry log in logs)
+            List<LogEntry> snapshot;
+            lock (sync)
+                snapshot = [.. logs];
+
+            foreach (LogEntry log in snapshot)
             {
                 string countSuffix = log.Count > 1 ? $" (x{log.Count})" : "";
                 string timeRange   = log.Count > 1 ? $"{log.Timestamp:HH:mm:ss} - {log.LastOccurrence:HH:mm:ss}" : $"{log.Timestamp:HH:mm:ss}";
