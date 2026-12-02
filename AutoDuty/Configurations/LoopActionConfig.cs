@@ -618,20 +618,24 @@ public class DesynthLoopActionConfig : ActiveLoopActionConfig<DesynthHelper, Des
 
         if (this.SkillUp)
         {
-            ImGui.Indent();
-            ImGui.Text(Loc.Get("LoopActions.Desynth.ItemLevelLimit"));
-            ImGuiComponents.HelpMarker(Loc.Get("LoopActions.Desynth.ItemLevelLimitHelp"));
             ImGui.SameLine();
-            ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X);
+            ImGui.PushItemWidth(150f);
 
+            ImGui.Text("|");
+            ImGui.SameLine();
             int autoDesynthSkillUp = this.SkillUpLimit;
             if (ImGui.SliderInt("##AutoDesynthSkillUpLimit", ref autoDesynthSkillUp, 0, 50))
             {
                 this.SkillUpLimit = Math.Clamp(autoDesynthSkillUp, 0, 50);
                 ConfigurationProfileV2.Save();
             }
+
+            ImGuiComponents.HelpMarker(Loc.Get("LoopActions.Desynth.ItemLevelLimitHelp"));
+            ImGui.SameLine();
+            ImGui.Text(Loc.Get("LoopActions.Desynth.ItemLevelLimit"));
+            
+
             ImGui.PopItemWidth();
-            ImGui.Unindent();
         }
 
         bool desynthNQOnly = this.NQOnly;
