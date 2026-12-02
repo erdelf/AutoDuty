@@ -32,7 +32,7 @@
     },
     "TripleTriadSell": {
       "SlotsOccupied": "佔用格數",
-      "CardCount": "卡片數量"
+      "CardCount": "幻卡數量"
     },
     "Extract": {
       "Equipped": "已裝備",
@@ -43,23 +43,27 @@
       "UseGCAetheryteTicket": "使用大國防聯軍傳送券"
     },
     "Armoire": {
-      "Help": "在循環之間將物品放入愛藏品櫃"
+      "Help": "將物品放入收藏櫃"
     },
     "Glamour": {
-      "Help": "在循環之間將物品放入投影台"
+      "Help": "將物品放入投影台"
+    },
+    "Shop": {
+      "Help": "依 Knightshopper 的設定向各商店購買物品",
+      "CurrencySelection": "貨幣"
     },
     "Desynth": {
       "OnlySkillUps": "僅提升分解熟練度時分解",
       "ItemLevelLimit": "物品等級限制",
       "ItemLevelLimitHelp": "當你的分解技能達到物品等級 + 此限制時，停止分解該物品。",
-      "NQOnly": "只分解NQ物品",
+      "NQOnly": "全分解成普通品質道具",
       "ProtectGearsets": "保護套裝",
       "ProtectGearsetterUpgrades": "自動分解時保留 Gearsetter 建議的升級裝備",
       "ProtectGearsetterUpgradesHelp": "尚未裝備但被 Gearsetter 建議為任何套裝升級的物品也會受到保護。需要安裝 Gearsetter 插件。",
       "Categories": "分解類別"
     },
     "Coffers": {
-      "Help": "AutoDuty 會在每次循環之間開啟裝備箱（例如騎士武器箱）",
+      "Help": "AutoDuty 會開啟裝備箱（例如騎士武器箱）",
       "OpenCoffersWithGearset": "使用套裝開啟寶箱：",
       "CurrentGearset": "當前套裝",
       "UseBlacklist": "使用黑名單",
@@ -70,7 +74,9 @@
       "AddCoffer": "新增寶箱"
     },
     "Retire": {
-      "LifestreamNotRegistered": ""
+      "LifestreamNotRegistered": "尚未在 Lifestream 中登錄",
+      "AdjustForDutyModes": "依目前的副本模式調整",
+      "AdjustForDutyModesHelp": "冒險者分隊會返回軍營。\n鬥獸奇弈則不會執行任何動作"
     },
     "ConsumeItems": {
       "AutoConsumeHelp": "AutoDuty 將在運行時和每次循環間使用這些物品（如果狀態不存在）",
@@ -83,12 +89,11 @@
       "AddItem": "新增物品"
     },
     "ExecuteCommands": {
-      "ExecuteCommandsHelp": "在所有循環開始時執行命令\n例：{0}"
+      "ExecuteCommandsHelp": "執行指令\n例：{0}"
     },
     "Wait": {
-      "WaitTime": "（秒）循環間等待時間",
-      "WaitOnPlugins": "等待指定插件完成其動作",
-      "WaitTimeHelp": "將所有 AutoDuty 循環間處理延遲 X 秒。"
+      "WaitTime": "等待時間（毫秒）",
+      "WaitOnPlugins": "等待指定插件完成其動作"
     }
   }
 }
