@@ -148,18 +148,6 @@ namespace AutoDuty.Managers
 
         public readonly record struct ItemSlot(int Slot, uint Row, string Name);
 
-        public static int ShopCoins(AtkUnitBase* shop) =>
-            (int)new ReaderXBMContentsItemShop(shop).Coins;
-
-        public static List<ReaderXBMContentsItemShop.StockEntry> ShopStock(AtkUnitBase* shop) => 
-            new ReaderXBMContentsItemShop(shop).StockEntries;
-
-        public static uint[] ShopHeldItems(AtkUnitBase* shop) => 
-            new ReaderXBMContentsItemShop(shop).ItemEntriesValid.Select(ie => ie.Id).ToArray();
-
-        public static HashSet<uint> ShopOwnedGear(AtkUnitBase* shop) => 
-            new ReaderXBMContentsItemShop(shop).OwnedEntriesOwned.Select(ge => ge.Id).ToHashSet();
-
         public static IEnumerable<uint> BestiaryShowing(AtkUnitBase* notebook)
         {
             ReaderXBMMonsterNotebook x = new(notebook);

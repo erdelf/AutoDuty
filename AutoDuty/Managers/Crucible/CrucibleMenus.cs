@@ -396,7 +396,6 @@ namespace AutoDuty.Managers
                 return;
             }
 
-
             if (this.FeedPending(now))
             {
                 if (now - this.confirmFrom <= ConfirmWindow && CrucibleUi.TryReady(CrucibleUi.YesNo, out AtkUnitBase* feedYes))
@@ -433,11 +432,40 @@ namespace AutoDuty.Managers
             if (CrucibleUi.IsOpen(CrucibleUi.YesNo) || CrucibleUi.IsOpen(CrucibleUi.TeamWindow))
                 return;
 
-            int coins = CrucibleUi.ShopCoins(shop);
 
-            List<ReaderXBMContentsItemShop.StockEntry> affordable = CrucibleUi.ShopStock(shop).Where(x => !x.Bought && x.Price <= coins && !this.shopTried.Contains(x.Item)).ToList();
+            ReaderXBMContentsItemShop readerShop = new(shop);
 
-            if (this.ChooseBuy(affordable, CrucibleUi.ShopHeldItems(shop), CrucibleUi.ShopOwnedGear(shop)) is not { } buy)
+            foreach (ConfigurationProfileV2.MetaConfig.CrucibleShopList.Entry entry in CrucibleItemData.ShopOrder)
+                if (entry.Blocked)
+                {
+                    for (int i = 0; i < readerShop.ItemEntries.Count; i++)
+                    {
+                        ReaderXBMContentsItemShop.ItemEntry itemEntry = readerShop.ItemEntries[i];
+                        if (itemEntry.Id == entry.ID)
+                        {
+                            InstanceContentCrucible.SellItem((uint) i);
+                            this.shopNext = now + ShopStep;
+                            return;
+                        }
+                    }
+
+                    for (int i = 0; i < readerShop.OwnedEntries.Count; i++)
+                    {
+                        ReaderXBMContentsItemShop.GearEntry gearEntry = readerShop.OwnedEntries[i];
+                        if (gearEntry.Id == entry.ID)
+                        {
+                            InstanceContentCrucible.SellGear((uint)i);
+                            this.shopNext = now + ShopStep;
+                            return;
+                        }
+                    }
+                }
+
+            int coins = readerShop.Coins;
+
+            List<ReaderXBMContentsItemShop.StockEntry> affordable = [.. readerShop.StockEntries.Where(x => !x.Bought && x.Price <= coins && !this.shopTried.Contains(x.Item))];
+
+            if (this.ChooseBuy(affordable, [.. readerShop.ItemEntriesValid.Select(ie => ie.Id)], [.. readerShop.OwnedEntriesOwned.Select(ge => ge.Id)]) is not { } buy)
             {
                 if (!this.closedThisVisit)
                 {
@@ -566,10 +594,13 @@ namespace AutoDuty.Managers
                 if (Pick(PickFromItems(InArena ? CrucibleItemData.FightHealingItems : CrucibleItemData.BoardHealingItems)))
                     return;
 
+            List<ConfigurationProfileV2.MetaConfig.CrucibleShopList.Entry> shopOrder = CrucibleItemData.ShopOrder;
+
             foreach (uint[] statusItem in CrucibleItemData.StatusItems)
-                if (!PlayerHelper.HasStatus(statusItem[1]) && (statusItem[0] is not (100 or 101) || fighting))
-                    if (Pick(items.FirstOrDefault(x => x.Id == statusItem[0])))
-                        return;
+                if (!(shopOrder.FirstOrDefault(x => x.ID == statusItem[0])?.Blocked ?? false))
+                    if (!PlayerHelper.HasStatus(statusItem[1]) && (statusItem[0] is not (100 or 101) || fighting))
+                        if (Pick(items.FirstOrDefault(x => x.Id == statusItem[0])))
+                            return;
 
             if (!InArena)
                 return;
@@ -597,12 +628,13 @@ namespace AutoDuty.Managers
 
             ReaderXBMContentsItemShop.ItemEntry? PickFromItems(IEnumerable<uint> ids)
             {
+                List<ConfigurationProfileV2.MetaConfig.CrucibleShopList.Entry> shopOrder = CrucibleItemData.ShopOrder;
+
                 foreach (uint id in ids)
-                {
-                    foreach (ReaderXBMContentsItemShop.ItemEntry entry in items)
-                        if (entry.Id == id && entry.Available)
-                            return entry;
-                }
+                    if(!(shopOrder.FirstOrDefault(x => x.ID == id)?.Blocked ?? false))
+                        foreach (ReaderXBMContentsItemShop.ItemEntry entry in items)
+                            if (entry.Id == id && entry.Available)
+                                return entry;
                 return null;
             }
 

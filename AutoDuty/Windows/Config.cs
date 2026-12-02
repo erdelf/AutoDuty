@@ -21,6 +21,7 @@ using ECommons.ExcelServices;
 using ECommons.GameFunctions;
 using ECommons.IPC.Subscribers.RotationSolverReborn;
 using ECommons.UIHelpers.AtkReaderImplementations;
+using External;
 using FFXIVClientStructs.FFXIV.Client.Game.Event;
 using FFXIVClientStructs.FFXIV.Client.Game.InstanceContent;
 using FFXIVClientStructs.FFXIV.Client.LayoutEngine;
@@ -39,8 +40,9 @@ using Vector2 = FFXIVClientStructs.FFXIV.Common.Math.Vector2;
 
 public static class ConfigTab
 {
+    private static  uint   xbmDevSlot;
     private static  string colliderInput = "";
-    internal static string followName = "";
+    internal static string followName    = "";
 
     private static ConfigurationProfileV2     Configuration => AutoDuty.Configuration; 
     public static Dictionary<uint, Item>     Items         { get; set; } = Svc.Data.GetExcelSheet<Item>()?.Where(x => !x.Name.ToString().IsNullOrEmpty()).ToDictionary(x => x.RowId, x => x) ?? [];
@@ -441,6 +443,14 @@ public static class ConfigTab
                 if (ImGui.CollapsingHeader("XBM"))
                 {
                     ImGui.Indent();
+
+                    ImGui.InputUInt("slot", ref xbmDevSlot);
+                    ImGui.SameLine();
+                    if(ImGui.Button("Sell Item"))
+                        InstanceContentCrucible.SellItem(xbmDevSlot);
+                    ImGui.SameLine();
+                    if (ImGui.Button("Sell Gear"))
+                        InstanceContentCrucible.SellGear(xbmDevSlot);
 
                     if (ImGui.CollapsingHeader("XBMMainHUD"))
                         unsafe
