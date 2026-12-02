@@ -2,15 +2,15 @@
   "ConfigTab": {
     "Title": "設定",
     "Profile": {
-      "CurrentlySelected": "目前選取的設定檔: ",
+      "CurrentlySelected": "目前選取的設定檔：",
       "CreateNew": "建立新設定檔",
       "Rename": "重新命名設定檔",
       "Duplicate": "複製設定檔",
       "MakeDefault": "設為預設值",
-      "MakeDefaultHelp": "設為預設值\n按住 Ctrl 可設為當前角色的預設值\n按住 Ctrl+Shift 可移除當前角色的預設值",
+      "MakeDefaultHelp": "設為預設設定檔\n按住 Ctrl：設為目前角色的預設\nCtrl+Shift：取消目前角色的預設",
       "Delete": "刪除設定",
-      "DeleteHelp": "刪除設定\n按住 Ctrl 以啟用",
-      "BareProfileNote": "空白設定檔(Bare Profile)僅用於單純執行副本，不包含其他功能。您可以複製它來進行編輯",
+      "DeleteHelp": "刪除設定檔\n按住 Ctrl 才能操作",
+      "BareProfileNote": "基本設定檔只用於執行副本，不包含其他功能。你可以複製此設定檔後再進行調整。",
       "ConfigOverridesActiveNote": "IPC 設定覆寫生效期間將鎖定設定。請停止 AutoDuty 後再編輯。",
       "NewProfileName": "新設定檔名稱",
       "ChangeProfileName": "變更設定檔名稱"
@@ -20,7 +20,7 @@
     "Overlay": {
       "Header": "視窗與懸浮視窗設定",
       "ShowOverlay": "顯示懸浮視窗",
-      "ShowOverlayHelp": "注意，懸浮按鈕 (交軍票/分解 等) 需要啟用各自的設定才會顯示！\n或者您可以自定義懸浮按鈕",
+      "ShowOverlayHelp": "注意，懸浮按鈕 (交軍票/分解 等) 需要啟用各自的設定才會顯示！\n或者您可以自訂懸浮按鈕",
       "HideWhenStopped": "停止時隱藏懸浮視窗",
       "LockOverlay": "鎖定懸浮視窗位置",
       "ShowDutyLoopText": "顯示副本/循環次數",
@@ -28,94 +28,97 @@
       "ShowActionText": "顯示 AutoDuty 動作狀態文字",
       "AnchorBottom": "底部對齊",
       "ButtonsHeader": "以下按鈕可顯示於懸浮視窗／主頁面",
-      "OverrideButtons": "自定義懸浮按鈕",
+      "OverrideButtons": "自訂懸浮按鈕",
       "OverrideButtonsHelp": "懸浮按鈕預設只有當功能啟用時，按鈕才會啟用\n此選項允許您手動選擇要啟用的按鈕",
       "ShowMainWindowOnStartup": "啟動時顯示主視窗",
-      "SliderInputs": "滑桿輸入模式",
+      "SliderInputs": "使用滑桿輸入",
       "LoopActionsOpenByDefault": "預設展開已啟用的循環動作"
     },
     "Duty": {
-      "Header": "副本設定",
-      "AutoLeaveDuty": "最後一次循環結束後自動離開副本",
-      "AutoLeaveDutyHelp": "路徑完成後自動退出副本。",
-      "BlockLeavingDuty": "路徑完成前阻止離開副本",
-      "AutoManageRotation": "自動管理戰鬥循環插件",
-      "AutoManageRotationHelp": "AutoDuty 將在每次副本開始時啟用戰鬥循環插件\n*AutoDuty 會依列表順序嘗試加載可用的插件",
+      "Header": "副本執行設定",
+      "AutoLeaveDuty": "最後一次循環後自動離開副本",
+      "AutoLeaveDutyHelp": "完成路徑後自動退出副本。",
+      "BlockLeavingDuty": "副本完成前禁止離開",
+      "AutoManageRotation": "自動管理循環插件狀態",
+      "AutoManageRotationHelp": "AutoDuty 會在每次副本開始時啟用循環插件。\n若選擇多個插件，將依清單順序嘗試使用。",
       "Wrath": {
         "Header": "> Wrath Combo 設定選項 <",
-        "AutoSetupJobs": "自動設定職業自動循環",
-        "AutoSetupJobsHelp": "若未啟用此項且 Wrath Combo 中未設定該職業，AutoDuty 將改用 RSR 或 BossMod 的自動循環",
-        "TargetingTank": "目標選擇 | 坦克: ",
-        "TargetingNonTank": "目標選擇 | 非坦克: "
+        "AutoSetupJobs": "自動設定職業的循環",
+        "AutoSetupJobsHelp": "若未啟用此選項，且 Wrath Combo 尚未設定目前職業，AutoDuty 將改用 RSR 或 BossMod AutoRotation。",
+        "TargetingTank": "目標選擇｜防護職：",
+        "TargetingNonTank": "目標選擇｜非防護職："
       },
       "RSR": {
         "Header": "> RSR 設定選項 <",
-        "EngageSettings": "開怪設定: ",
-        "TargetingTank": "目標選擇 | 坦克: ",
-        "TargetingNonTank": "目標選擇 | 非坦克: "
+        "EngageSettings": "接戰設定：",
+        "TargetingTank": "目標選擇｜防護職：",
+        "TargetingNonTank": "目標選擇｜非防護職："
       },
       "AutoManageBMAI": "自動管理 BossMod AI 設定",
-      "AutoManageBMAIHelp": "AutoDuty 將在每次副本開始時啟用 BMAI 及您設定的任何選項。",
+      "AutoManageBMAIHelp": "AutoDuty 會在每次副本開始時啟用 BMAI，並套用你在此設定的選項。",
       "BMAI": {
         "Header": "> BMAI 設定選項 <",
-        "UpdatePresets": "更新預設配置",
-        "UpdatePresetsAuto": "自動更新預設配置",
-        "MaxDistanceRoleBased": "根據職業設定最大目標距離",
-        "MaxDistance": "最大目標距離",
-        "MaxDistanceAoE": "最大 AoE 目標距離",
-        "MaxDistanceMelee": "最大目標距離 | 近戰",
-        "MaxDistanceRanged": "最大目標距離 | 遠程",
-        "PositionalRoleBased": "根據職業設定身位",
+        "UpdatePresets": "更新預設組合",
+        "UpdatePresetsAuto": "自動更新預設組合",
+        "MaxDistanceRoleBased": "依玩家職責設定與目標的最大距離",
+        "MaxDistance": "與目標的最大距離",
+        "MaxDistanceAoE": "範圍攻擊時與目標的最大距離",
+        "MaxDistanceMelee": "與目標的最大距離｜近戰",
+        "MaxDistanceRanged": "與目標的最大距離｜遠程",
+        "PositionalRoleBased": "依玩家職責設定身位",
+        "PositionalAvarice": "根據 Avarice 設定身位",
         "UseDefaultSettings": "使用預設 BMAI 設定",
-        "UseDefaultSettingsHelp": "點擊此處將把您的 BMAI 設定設置為 AutoDuty 推薦的預設值"
+        "UseDefaultSettingsHelp": "按下後會將 BMAI 設定重設為 AutoDuty 建議的預設值。"
       },
-      "AutoManageVnavCamera": "自動管理 VNav 視角對齊",
-      "AutoManageVnavCameraHelp": "AutoDuty 將在每次副本開始時啟用 VNav 的視角對齊功能，若原先未設定，則在結束時停用。",
+      "AutoManageVnavCamera": "自動管理 vnavmesh 鏡頭對齊",
+      "AutoManageVnavCameraHelp": "AutoDuty 會在副本開始時啟用 vnavmesh 的鏡頭對齊；若原本未啟用，完成後會將其關閉。",
       "LootTreasure": "自動開啟寶箱",
-      "SelectMethod": "選擇方式: ",
+      "SelectMethod": "選擇方式：",
       "LootBossTreasureOnly": "僅開啟 Boss 寶箱",
       "LootBossTreasureOnlyHelp": "AutoDuty 將繞過非 Boss 的寶箱，只開啟 Boss 寶箱。\n並非所有路徑都支援此功能。",
-      "MinStuckTime": "判定卡住前的最短時間 (毫秒)",
+      "MinStuckTime": "判定卡住前的最短時間（毫秒）",
       "ResetStuckOnStep": "僅在下一步驟重置卡住計數器",
-      "RebuildNavmeshOnStuck": "卡住時重建導航網格 (Navmesh)",
+      "RebuildNavmeshOnStuck": "卡住時重建導航網格",
       "RebuildNavmeshTimes": "次",
       "UseReturnWhenStuck": "卡住時使用返回",
       "ReturnTimes": "次",
-      "DrawPath": "繪製路徑的下一步",
+      "WaitBeforeLeaving": "離開副本前等待時間（毫秒）",
+      "WaitBeforeLeavingHelp": "大多數情況可維持為 0",
+      "DrawPath": "繪製路徑的後續步驟",
       "DrawPathSteps": "繪製 X 步",
       "DisableRenderWhileActive": "停用畫面渲染",
       "DisableRenderWhileActiveHelp": "AutoDuty 執行期間停止渲染 3D 遊戲畫面",
       "W2W": {
         "Header": "> 一波拉 (W2W) 設定 <",
         "TreatUnsyncAsW2W": "將解除限制 (Unsync) 視為一波拉",
-        "TreatUnsyncAsW2WHelp": "僅適用於步驟中含有 W2W 標籤的路徑"
+        "TreatUnsyncAsW2WHelp": "僅適用於步驟中包含 W2W 標記的路徑。"
       },
-      "OverridePartyValidation": "覆蓋隊伍驗證 (無視隊伍組成)",
-      "OverridePartyValidationHelp": "AutoDuty 在排本時將忽略您的隊伍組成\n此功能僅用於多開 (Multi-Boxing) 使用\n*不建議在有其他真實玩家的情況下使用 AutoDuty*",
+      "OverridePartyValidation": "略過隊伍驗證",
+      "OverridePartyValidationHelp": "排入副本時忽略隊伍組成驗證。\n此選項僅供多開使用。\n不建議與其他玩家一同使用 AutoDuty。",
       "Advanced": {
-        "Header": "進階設定選項",
-        "UsingAltRotation": "使用其他戰鬥循環插件",
-        "UsingAltRotationHelp": "您決定使用除 Wrath Combo、Rotation Solver 或 BossMod AutoRotation 以外的插件。",
+        "Header": "進階設定",
+        "UsingAltRotation": "使用其他循環插件",
+        "UsingAltRotationHelp": "表示你將使用 Wrath Combo、Rotation Solver 或 BossMod AutoRotation 以外的循環插件。",
         "UsingAltMovement": "使用其他移動插件",
-        "UsingAltMovementHelp": "您決定使用除 Vnavmesh 以外的插件。",
-        "UsingAltBoss": "使用其他 Boss 插件",
-        "UsingAltBossHelp": "您決定使用除 BossMod 以外的插件。"
+        "UsingAltMovementHelp": "表示你將使用 vnavmesh 以外的移動插件。",
+        "UsingAltBoss": "使用其他首領機制插件",
+        "UsingAltBossHelp": "表示你將使用 BossMod 以外的首領機制插件。"
       }
     },
     "PreLoop": {
-      "Header": "循環開始前的初始化設定",
+      "Header": "循環開始前設定",
       "Enable": "啟用",
       "ExecuteCommands": "所有循環開始前執行指令",
       "ExecuteCommandsHelp": "所有循環開始前執行指令\n例如 {0}",
       "BetweenLoopNote": "若已啟用循環間動作（目前為 {0}），循環之間也會執行下列動作",
-      "RetireTo": "結束後前往 ",
+      "RetireTo": "完成後休息於",
       "ActionsCopyFromBetweenLoop": "從循環間動作複製"
     },
     "BetweenLoop": {
       "Header": "循環間設定",
       "Enable": "啟用",
       "RunOnLastLoop": "最後一次循環也執行",
-      "ArmoireEntrustHelp": "在循環之間將物品放入愛藏品櫃。",
+      "ArmoireEntrustHelp": "在循環之間將物品放入收藏櫃。",
       "GlamourEntrust": "放入投影台",
       "GlamourEntrustHelp": "在循環之間將物品放入投影台。",
       "RegisterTripleTriadCards": "登錄九宮幻卡",
@@ -127,18 +130,18 @@
     "Termination": {
       "Header": "循環終止設定",
       "Enable": "啟用",
-      "Help": "只要分配了足夠的循環次數，達成下列條件時便會停止循環。",
+      "Help": "只要已設定足夠的循環次數，達成條件時就會停止循環。",
       "StopAtLevel": "達到指定等級時停止循環",
       "StopAtILevel": "達到指定平均品級時停止循環",
-      "StopNoRestedXP": "無休息經驗值時停止",
-      "StopAtItemQty": "達到指定物品數量時停止迴圈",
-      "StopAtItemQtyHelp": "當達到這些條件時，循環就會停止，前提是分配了足夠的循環次數",
+      "StopNoRestedXP": "沒有休息加成時停止",
+      "StopAtItemQty": "物品達到指定數量時停止循環",
+      "StopAtItemQtyHelp": "只要已設定足夠的循環次數，達成條件時就會停止循環。",
       "SelectItem": "選擇物品",
       "ItemName": "物品名稱",
       "ItemNameHint": "輸入物品名稱以搜尋",
       "Quantity": "數量",
-      "AddItem": "新增物品",
-      "StopOnlyWhenAllItems": "僅在獲得所有物品後停止循環",
+      "AddItem": "加入物品",
+      "StopOnlyWhenAllItems": "取得所有物品後才停止循環",
       "StopWhenDutyGathered": "收集完本副本的所有投影裝備時停止循環",
       "StopWhenDutyGatheredHelp": "收集完目前副本的投影裝備時停止循環。",
       "StopWhenDutyGatheredSetsOnly": "僅限套裝",
@@ -149,18 +152,15 @@
       "StopWhenInventoryFullSlots": "剩餘空位: ",
       "ExecuteCommandsOnTermination": "在所有循環終止時執行指令",
       "ExecuteCommandsOnTerminationHelp": "所有循環終止時執行指令\n例如 {0}",
-      "PlaySoundOnCompletion": "所有循環完成時播放音效: ",
-      "OnCompletionOfAllLoops": "當所有循環完成時: ",
-      "KeepTerminationActive": "執行後保持終止選項為啟用狀態",
-      "Disable": "停用",
-      "StopAtLevelHelp": "當達到這些條件時，循環就會停止，前提是分配了足夠的循環次數",
-      "StopNoRestedXPHelp": "當達到這些條件時，循環就會停止，前提是分配了足夠的循環次數"
+      "PlaySoundOnCompletion": "完成所有循環時播放音效：",
+      "OnCompletionOfAllLoops": "完成所有循環後：",
+      "KeepTerminationActive": "執行後保留終止選項"
     },
     "Multiboxing": {
-      "Header": "多開同步 (Multiboxing)",
+      "Header": "多開設定",
       "ExperimentalWarning": "極度實驗性功能 (風險自負)",
-      "Step1": "步驟 1: 登入 4 個客戶端，在未組隊的情況下開啟 AutoDuty",
-      "Step2": "步驟 2: 選定一個客戶端成為 [主機]。由它指揮其他客戶端。",
+      "Step1": "步驟 1: 在同一資料中心登入 4 個客戶端，在未組隊的情況下開啟 AutoDuty",
+      "Step2": "步驟 2: 選定一個客戶端成為 [主機]，由它指揮其他客戶端。請在該客戶端勾選下方的主機選項。",
       "Step3": "步驟 3: 選擇使用 [命名管道] 或 [TCP] 連線。若所有客戶端都在同一台電腦上，建議使用 [命名管道]；否則使用 [TCP]。",
       "NamedPipes": "命名管道",
       "Step4Pipes": "步驟 4: 確保所有客戶端之間的 [管道名稱] 必須相符",
@@ -194,6 +194,9 @@
       "NoInfo": "{0}: 無資訊",
       "ResynchronizeStep": "重新同步步驟"
     },
+    "PluginConfig": {
+      "Header": "其他使用 AutoDuty 的外掛程式"
+    },
     "Enums": {
       "Positional": {
         "Any": "任意",
@@ -206,7 +209,8 @@
         "Apartment": "公寓",
         "Personal_Home": "個人房屋",
         "FC_Estate": "部隊房屋",
-        "GC_Barracks": "軍營 (冒險者分隊)"
+        "GC_Barracks": "軍營 (冒險者分隊)",
+        "Lifestream_Auto": "Lifestream 自動選擇"
       },
       "SummoningBellLocations": {
         "Inn": "旅館",
@@ -307,106 +311,6 @@
         "Player": "玩家",
         "Object": "物件",
         "Location": "位置"
-      },
-      "Jobs": {
-        "All": "所有職業",
-        "Tanks": "防護職業 (T)",
-        "Healers": "治療職業 (H)",
-        "DPS": "輸出職業 (DPS)",
-        "Melee": "近戰",
-        "Striking": "物理進攻/擊打 (Striking)",
-        "Maiming": "物理進攻/斬擊 (Maiming)",
-        "Scouting": "物理進攻/偵查 (Scouting)",
-        "Aiming": "遠敏",
-        "Casters": "法系",
-        "Paladin": "騎士",
-        "Warrior": "戰士",
-        "Dark_Knight": "暗黑騎士",
-        "Gunbreaker": "絕槍戰士",
-        "White_Mage": "白魔道士",
-        "Scholar": "學者",
-        "Astrologian": "占星術師",
-        "Sage": "賢者",
-        "Monk": "武僧",
-        "Dragoon": "龍騎士",
-        "Ninja": "忍者",
-        "Samurai": "武士",
-        "Reaper": "奪魂者",
-        "Bard": "吟遊詩人",
-        "Machinist": "機工士",
-        "Dancer": "舞者",
-        "Black_Mage": "黑魔道士",
-        "Summoner": "召喚師",
-        "Red_Mage": "赤魔道士",
-        "Viper": "毒蛇劍士",
-        "Pictomancer": "繪靈法師",
-        "Blue_Mage": "青魔道士"
-      }
-    },
-    "Dev": {
-      "Header": "開發者設定",
-      "UpdatePathsOnStartup": "啟動時更新路徑",
-      "PrintModList": "列印 Mod 列表",
-      "InvitedBy": "邀請者: ",
-      "DutySupport": {
-        "Header": "可用親信戰友/劇情輔助器",
-        "Selected": "已選擇: ",
-        "Cnt": "數量: "
-      },
-      "Squadron": {
-        "Header": "可用冒險者分隊",
-        "Duties": "副本",
-        "AvailableMembers": "可用隊員",
-        "Columns": {
-          "Enabled": "已啟用?",
-          "Completed": "已完成",
-          "Name": "名稱",
-          "Level": "等級",
-          "Synced": "同步",
-          "Selected": "已選擇",
-          "Class": "職業",
-          "ClassId": "職業 ID",
-          "Physical": "體能",
-          "Mental": "心智",
-          "Tactical": "戰術",
-          "Chemistry": "默契",
-          "Tactics": "策略"
-        }
-      },
-      "TTCards": {
-        "Header": "可用九宮幻卡",
-        "Cnt": "數量: "
-      },
-      "Partycheck": {
-        "Header": "隊伍檢查",
-        "PartySize": "隊伍人數: ",
-        "Valid": "有效: "
-      },
-      "BLU": {
-        "Header": "青魔配置",
-        "NothingLoaded": "未載入",
-        "Unload": "卸載",
-        "Load": "載入"
-      },
-      "RetainerPrices": {
-        "Header": "雇員背包價格檢查"
-      },
-      "Buddy": {
-        "Header": "搭檔/陸行鳥檢查"
-      },
-      "Actions": {
-        "CheckAction": "檢查動作",
-        "CheckAction2": "檢查動作2",
-        "Return": "執行返回?",
-        "RotationOn": "開啟循環插件",
-        "RotationOff": "關閉循環插件",
-        "BetweenLoopActions": "迴圈間動作測試",
-        "BossLootTest": "Boss 寶箱測試"
-      },
-      "Teleport": {
-        "Header": "傳送功能測試",
-        "Warps": "傳送點",
-        "LevelTest": "等級測試"
       }
     }
   }

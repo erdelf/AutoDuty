@@ -26,6 +26,8 @@
     "Note": "備註:",
     "Tag": "標籤:",
     "Conditions": "條件:",
+    "ConditionsWhile": "條件成立時執行:",
+    "ConditionsUntil": "執行至條件成立:",
     "Condition": "條件: ",
     "AddNewCondition": "新增條件",
     "Add": "新增",
