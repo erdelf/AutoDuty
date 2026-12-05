@@ -1794,6 +1794,9 @@ public sealed class AutoDuty : IDalamudPlugin
 
     internal void SetGeneralSettings(bool on)
     {
+        if (on && ConfigurationMain.Instance.multibox.MultiBox)
+            return;
+
         if (!on)
             this.GetGeneralSettings();
 
