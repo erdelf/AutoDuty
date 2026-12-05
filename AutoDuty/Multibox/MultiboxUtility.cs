@@ -124,6 +124,8 @@ public static class MultiboxUtility
         if(on)
             AutoDuty.Configuration.Meta.DutyModeEnum = DutyMode.Regular;
 
+        Plugin.SetGeneralSettings(true);
+
         if (Config.Host)
             Server.Set(on);
         else
