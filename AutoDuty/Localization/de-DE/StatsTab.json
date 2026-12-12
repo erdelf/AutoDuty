@@ -1,0 +1,22 @@
+{
+  "StatsTab": {
+    "ClearStatistics": "Statistik leeren",
+    "ClearStatisticsHelp": "Strg gedrückt halten, um die Statistik endgültig zu löschen",
+    "DutiesRun": "Absolvierte Inhalte: {0}",
+    "TimeSpent": "Gesamtdauer: {0}",
+    "DutiesRunHeader": "Absolvierte Inhalte",
+    "ScrambleNames": "Namen verschleiern",
+    "SelectedMultiCount": "{0} ausgewählt",
+    "FilterOnlySelected": "nur Ausgewählte",
+    "Unknown": "Unbekannt ({0})",
+    "Columns": {
+      "CompletedAt": "Abgeschlossen am",
+      "Duration": "Dauer",
+      "Duty": "Inhalt",
+      "Char": "Char",
+      "ilvl": "ilvl",
+      "Job": "Job",
+      "Deaths": "Tode"
+    }
+  }
+}

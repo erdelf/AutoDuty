@@ -1,0 +1,41 @@
+{
+  "Overlay": {
+    "Button": {
+      "Goto": "Gehe zu",
+      "TurnIn": "Abgeben",
+      "Desynth": "Verwerten",
+      "Extract": "Extrahieren",
+      "Repair": "Reparieren",
+      "Equip": "Anlegen",
+      "Coffers": "Truhen",
+      "TripleTriad": "Triple Triad",
+      "Armoire": "Kabinett",
+      "Glamour": "Projektion",
+      "Shop": "Shop",
+      "AutoRetainer": "Gehilfen",
+      "AutoRetainerMulti": "AR Multi",
+      "Discard": "Wegwerfen",
+      "TripleTriadUse": "TT nutzen",
+      "TripleTriadSell": "TT verkaufen",
+      "ConsumeItems": "Verbrauchen",
+      "ExecuteCommands": "Befehle",
+      "Wait": "Warten(?)",
+      "PlaySound": "Ton"
+    },
+    "Tooltip": {
+      "TurnIn": "Klicken, um zur GC-Abgabe zu gehen und die GC-Abgabe von AutoRetainer auszulösen",
+      "TurnInMissing": "Die GC-Abgabe braucht das Plugin AutoRetainer. Download: https://love.puni.sh/ment.json",
+      "Desynth": "Klicken, um alle Gegenstände im Inventar zu verwerten",
+      "Extract": "Klicken, um Materia zu extrahieren",
+      "ExtractMissing": "Für die Materia-Extraktion muss die Quest „Das Bergen der Seele“ (Forging the Spirit) abgeschlossen sein",
+      "Repair": "Klicken zum Reparieren",
+      "Equip": "Klicken, um die Ausrüstung anzulegen",
+      "Coffers": "Klicken, um Truhen zu öffnen",
+      "Shop": "Klicken, um Gegenstände in den eingerichteten Shops zu kaufen"
+    },
+    "Popup": {
+      "MissingPlugin": "Plugin fehlt",
+      "MissingQuestCompletion": "Quest nicht abgeschlossen"
+    }
+  }
+}

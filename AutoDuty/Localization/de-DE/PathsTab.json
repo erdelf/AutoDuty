@@ -1,0 +1,15 @@
+{
+  "PathsTab": {
+    "Title": "Pfaddateien",
+    "OpenFolder": "Ordner öffnen",
+    "OpenFile": "Datei öffnen",
+    "DoNotOverwrite": "Bei Updates nicht überschreiben",
+    "ClearCachedJobs": "Alle zwischengespeicherten Jobs löschen",
+    "CollapseAll": "Alle einklappen",
+    "RevealAll": "Alle ausklappen",
+    "DownloadPaths": "Pfade herunterladen",
+    "BrokenStatus": "DEFEKT",
+    "Separator": " => ",
+    "ClearJobSelection": "Jobauswahl für diesen Inhalt löschen"
+  }
+}
