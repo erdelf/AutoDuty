@@ -151,7 +151,7 @@
         "Full": "Volle Formation",
         "Minus_3": "Limit -3",
         "Only_3": "Nur 3",
-        "Carry_Minus_2": "Tragen, Limit -2"
+        "Carry_Minus_2": "Carry -2 Limit"
       },
       "LevelingModesHelp": {
         "Full": "Nutzt die gesamte Formationsgröße",
