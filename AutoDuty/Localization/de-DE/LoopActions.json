@@ -1,0 +1,99 @@
+{
+  "LoopActions": {
+    "Hint": "Strg gedrückt halten, um einen Eintrag zu löschen",
+    "AutoEquip": {
+      "GearSourceHelp": "Vanilla - Nutzt nur Ausrüstung aus dem Arsenal\nGearsetter - Fragt Gearsetter, kann alte Gegenstände ins Inventar verschieben\nStylist - Nutzt deine Stylist-Einstellungen",
+      "MoveOldToInventory": "Alte Gegenstände ins Inventar verschieben",
+      "MoveOldToInventoryHelp": "Außer bei Waffen wird die ersetzte Ausrüstung ins Inventar verschoben.",
+      "RequiresGearsetterOrStylist": "* Gegenstände außerhalb des Arsenals benötigen das Plugin Gearsetter oder Stylist"
+    },
+    "Repair": {
+      "Self": "Selbst",
+      "SelfHelp": "Repariert selbst mit Dunkelmaterie (Handwerker mit ausreichender Stufe nötig!)",
+      "CityNpc": "Stadt-NPC",
+      "CityNpcHelp": "Repariert beim bevorzugten Reparatur-NPC.",
+      "TriggerAt": "Auslösen bei",
+      "PreferredRepairNPC": "Bevorzugter Reparatur-NPC: ",
+      "PreferredRepairNPCHelp": "Am besten passen Reparatur-NPC und Krämerklingel zusammen, wenn möglich auch der Rückzugsort",
+      "NPCSearchHint": "NPC- oder Zonennamen eingeben, um zu suchen",
+      "GrandCompanyInn": "Herberge der Staatlichen Gesellschaft"
+    },
+    "AutoRetainer": {
+      "PreferredSummoningBell": "Bevorzugter Ort der Krämerklingel: ",
+      "PreferredSummoningBellHelp": "Egal, welcher Ort gewählt ist: Steht an deinem aktuellen Ort beim Auslösen eine Krämerklingel, wird diese genutzt",
+      "WaitingUpTo": "Warte bis zu ...",
+      "Seconds": "Sekunden"
+    },
+    "PlaylistPreLoop": {
+      "Help": "Wechselt im Playlist-Modus zum Ausrüstungsset des ersten Eintrags"
+    },
+    "PlaylistSwitchLoop": {
+      "Help": "Wechselt im Playlist-Modus zum Ausrüstungsset des nächsten Eintrags und, falls vorhanden, zur Schleife des nächsten Playlist-Eintrags"
+    },
+    "TripleTriadSell": {
+      "SlotsOccupied": "Belegte Plätze",
+      "CardCount": "Kartenanzahl"
+    },
+    "Extract": {
+      "Equipped": "Angelegt",
+      "All": "Alle"
+    },
+    "GCTurnIn": {
+      "InventorySlotsLeft": "Freie Inventarplätze bei",
+      "UseGCAetheryteTicket": "GC-Teleport-Ticket benutzen"
+    },
+    "Armoire": {
+      "Help": "Übergibt Gegenstände an das Kostbarkeitenkabinett"
+    },
+    "Glamour": {
+      "Help": "Übergibt Gegenstände an die Projektionskommode"
+    },
+    "Shop": {
+      "Help": "Kauft Gegenstände in verschiedenen Shops, wie in Knightshopper eingerichtet",
+      "CurrencySelection": "Währung"
+    },
+    "Desynth": {
+      "OnlySkillUps": "Nur Fertigkeitsgewinn",
+      "ItemLevelLimit": "Gegenstandsstufen-Grenze",
+      "ItemLevelLimitHelp": "Beendet das Verwerten eines Gegenstands, sobald deine Verwertungsfertigkeit die Gegenstandsstufe plus diese Grenze erreicht.",
+      "NQOnly": "Nur NQ-Ergebnisse garantieren",
+      "ProtectGearsets": "Ausrüstungssets schützen",
+      "ProtectGearsetterUpgrades": "Gearsetter-Upgrades vor der automatischen Verwertung schützen",
+      "ProtectGearsetterUpgradesHelp": "Schützt auch Gegenstände, die Gearsetter als Upgrade für eines deiner Ausrüstungssets empfiehlt, selbst wenn sie noch in keinem Set stecken. Benötigt das Plugin Gearsetter.",
+      "Categories": "Verwertungskategorien"
+    },
+    "Coffers": {
+      "Help": "AutoDuty öffnet Ausrüstungstruhen (z. B. Paladin-Waffen)",
+      "OpenCoffersWithGearset": "Truhen mit Ausrüstungsset öffnen: ",
+      "CurrentGearset": "Aktuelles Ausrüstungsset",
+      "UseBlacklist": "Sperrliste verwenden",
+      "UseBlacklistHelp": "Erlaubt es, einzelne Truhen vom automatischen Öffnen auszunehmen.",
+      "SelectCoffer": "Truhe auswählen",
+      "CofferName": "Truhenname",
+      "CofferNameHint": "Truhennamen eingeben, um zu suchen",
+      "AddCoffer": "Truhe hinzufügen"
+    },
+    "Retire": {
+      "LifestreamNotRegistered": "nicht in Lifestream registriert",
+      "AdjustForDutyModes": "An aktiven Inhaltsmodus anpassen",
+      "AdjustForDutyModesHelp": "Im Modus Kommando geht es zurück in die Kaserne.\nIm Brett der Bestie passiert gar nichts"
+    },
+    "ConsumeItems": {
+      "AutoConsumeHelp": "AutoDuty verbraucht diese Gegenstände beim Durchlauf (wenn der Status fehlt)",
+      "IgnoreStatus": "Status ignorieren",
+      "IgnoreStatusHelp": "AutoDuty verbraucht diese Gegenstände beim Durchlauf (auch wenn der Status vorhanden ist)",
+      "MinTimeRemaining": "Mindestrestdauer",
+      "MinTimeRemainingHelp": "Hat der Status weniger als diese Restdauer (in Minuten), werden die Gegenstände verbraucht",
+      "ItemName": "Gegenstandsname",
+      "ItemNameHint": "Gegenstandsnamen eingeben, um zu suchen",
+      "AddItem": "Gegenstand hinzufügen"
+    },
+    "ExecuteCommands": {
+      "ExecuteCommandsHelp": "Befehle ausführen\nZum Beispiel {0}"
+    },
+    "Wait": {
+      "WaitTime": "(ms) Wartezeit",
+      "WaitOnPlugins": "Wartet, bis die angegebenen Plugins ihre Aktionen beendet haben"
+    }
+  }
+}

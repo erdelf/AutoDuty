@@ -1,0 +1,42 @@
+{
+  "LogTab": {
+    "AutoScroll": "Automatisch scrollen",
+    "ClearLog": "Protokoll leeren",
+    "CopyLog": "Gesamtes Protokoll in die Zwischenablage kopieren",
+    "CreateIssue": "Issue erstellen",
+    "CreateIssueTooltip": "Klicken, um das Fenster zum Erstellen eines Issues zu öffnen (nach der Anmeldung bei GitHub). Dort füllst du das Formular aus und sendest das Issue an das Repository",
+    "FilterLogLevel": "Nach Protokollstufe filtern",
+    "DebugLevelWarning": "AutoDuty kann die Protokollstufe von Dalamud nicht ändern. Für Debug-Meldungen öffne das Dalamud-Protokoll mit „/xllog“ und stelle oben links die passende Stufe ein.",
+
+    "Auth": {
+      "PollingGithub": "Warte auf die Freigabe durch GitHub: {0}",
+      "WaitingResponse": "Warte auf die Antwort von GitHub",
+      "ClickHere": "Hier klicken",
+      "ToCopy": ", um ",
+      "ToClipboard": " in die Zwischenablage zu kopieren, und dann:",
+      "OpenGithub": "GitHub öffnen",
+      "InBrowserPaste": " im Browser und den Code einfügen"
+    },
+
+    "IssueForm": {
+      "Submitting": "Issue wird gesendet",
+      "Title": "Issue: Fehlerbericht",
+      "AddTitle": "Titel eingeben",
+      "DuplicateWarning": "Bitte prüfe auf der Issues-Seite, ob jemand denselben Fehler schon gemeldet hat. Gibt es ein ähnliches Issue, gib dem ersten Beitrag ein Daumen-hoch, damit es höher priorisiert wird.",
+      "WhatHappened": "Was ist passiert?",
+      "WhatHappenedHelp": "Und was hattest du erwartet? Falls du Screenshots hast, füge sie bitte hier ein.",
+      "ReproSteps": "Schritte zum Nachstellen des Fehlers",
+      "ReproStepsHelp": "Liste alle Schritte auf, mit denen wir den Fehler nachstellen können.",
+      "Submit": "Issue senden"
+    },
+
+    "LogLevels": {
+      "Verbose": "Ausführlich",
+      "Debug": "Debug",
+      "Information": "Information",
+      "Warning": "Warnung",
+      "Error": "Fehler",
+      "Fatal": "Schwerwiegend"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "MainWindow": {
+    "Tabs": {
+      "Main": "Start",
+      "Build": "Erstellen",
+      "Paths": "Pfade",
+      "Config": "Einstellungen",
+      "Info": "Info",
+      "Logs": "Protokoll",
+      "Stats": "Statistik",
+      "Support": "AutoDuty unterstützen"
+    },
+    "Goto": {
+      "Barracks": "Kaserne",
+      "Inn": "Herberge",
+      "GCSupply": "Kriegsmaterialbeschaffung",
+      "FlagMarker": "Kartenmarkierung",
+      "SummoningBell": "Krämerklingel",
+      "Apartment": "Wohnung",
+      "PersonalHome": "Unterkunft (persönlich)",
+      "FCEstate": "Unterkunft (Freie Gesellschaft)",
+      "TripleTriadTrader": "Triple-Triad-Händler",
+      "Crucible": "Brett der Bestie"
+    },
+    "TT": {
+      "RegisterCards": "TT-Karten registrieren",
+      "SellCards": "TT-Karten verkaufen"
+    }
+  }
+}

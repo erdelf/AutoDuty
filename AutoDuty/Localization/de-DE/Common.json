@@ -1,0 +1,21 @@
+{
+  "Common": {
+    "Start": "Start",
+    "Stop": "Stopp",
+    "Pause": "Pause",
+    "Resume": "Fortsetzen",
+    "Save": "Speichern",
+    "Cancel": "Abbrechen",
+    "Close": "Schließen",
+    "Refresh": "Aktualisieren",
+    "Add": "Hinzufügen",
+    "Delete": "Löschen",
+    "Edit": "Bearbeiten",
+    "Copy": "Kopieren",
+    "Clear": "Leeren",
+    "Open": "Öffnen",
+    "Load": "Laden",
+    "Run": "Ausführen",
+    "Build": "Erstellen"
+  }
+}

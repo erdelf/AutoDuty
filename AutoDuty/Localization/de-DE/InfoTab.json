@@ -1,0 +1,31 @@
+{
+  "InfoTab": {
+    "Title": "Info",
+    "SetupGuideIntro": "Hilfe zur allgemeinen Einrichtung von AutoDuty und seinen Abhängigkeiten findest du in der Anleitung unten:",
+    "InformationAndSetup": "Informationen und Einrichtung",
+    "PathStatusInfo": "Die Anleitung enthält auch den Status jedes Pfads: Reifegrad von Pfad und Modul sowie die allgemeine Zuverlässigkeit. Dort stehen außerdem Hinweise, was du selbst beachten musst, damit Schleifen sauber laufen. Für Anfragen, Fehler oder Beiträge zu AD öffne ein Issue auf dem AutoDuty-GitHub:",
+    "GitHubIssues": "GitHub-Issues",
+    "DiscordInvite": "Für alles andere komm auf den Discord!",
+    "PunishDiscord": "Punish-Discord",
+    "Install": "Installieren",
+    "RequiredPlugins": "Erforderliche Plugins",
+    "CombatPlugins": "Kampf-Plugins",
+    "CombatPluginsNote": "Darüber wird viel gestritten, such dir deinen Favoriten aus. Eingestellt wird er in den Einstellungen",
+    "RecommendedPlugins": "Empfohlene Plugins",
+    "PluginDesc": {
+      "BossModFights": "übernimmt die Bosskämpfe für dich",
+      "VNavMovement": "übernimmt die Bewegung",
+      "BossModRotations": "bringt eigene Rotationen mit",
+      "WrathCombo": "das Rotations-Plugin von Puni.sh",
+      "RotationSolverReborn": "das Rotations-Plugin von Reborn",
+      "AntiAFK": "verhindert, dass du als abwesend markiert wirst",
+      "AutoRetainer": "lässt sich auslösen, übernimmt GC-Abgabe und Wegwerfen",
+      "Avarice": "liefert die Daten für Positionals",
+      "Lifestream": "umfangreiche Teleport-Funktionen",
+      "Pandora": "Schatztruhen plündern und Tank-Haltung",
+      "Gearsetter": "empfiehlt Ausrüstung zum Anlegen",
+      "Stylist": "empfiehlt Ausrüstung zum Anlegen",
+      "GlamourLog": "verwaltet Projektionskommode und Kostbarkeitenkabinett"
+    }
+  }
+}
