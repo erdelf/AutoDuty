@@ -20,7 +20,8 @@
       "ConsumeItems": "Consume",
       "ExecuteCommands": "Commands",
       "Wait": "Wait(?)",
-      "PlaySound": "Sound"
+      "PlaySound": "Sound",
+      "Retire": "Retire"
     },
     "Tooltip": {
       "TurnIn": "Click to Goto GC Turnin and Invoke AutoRetainer's GC Turnin",
