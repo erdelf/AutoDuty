@@ -440,6 +440,25 @@ public static class ConfigTab
                     }
                 }
 
+                if (ImGui.CollapsingHeader("Objects"))
+                {
+                    ImGui.Indent();
+
+                    foreach (IGameObject gameObject in Svc.Objects.OrderBy(obj => obj.CurrentDistance))
+                    {
+                        unsafe
+                        {
+                            ImGui.Text($"Object: {gameObject.Name} (ID: {gameObject.ObjectId}): {gameObject.CurrentDistance}y {gameObject.BaseId} {gameObject.Struct()->EventState}");
+                            ImGui.SameLine();
+                            if(ImGuiEx.IconButton(FontAwesomeIcon.Copy, "CopyId" + gameObject.BaseId))
+                                ImGui.SetClipboardText(gameObject.BaseId.ToString());
+                        }
+                    }
+
+                    ImGui.Unindent();
+                }
+
+
                 if (ImGui.CollapsingHeader("XBM"))
                 {
                     ImGui.Indent();
