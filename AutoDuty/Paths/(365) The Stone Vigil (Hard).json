@@ -10,7 +10,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": "<-- Trash Packs / 雑魚 -->"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "<-- Trash Packs / 雑魚 -->",
+      "Flags": "None"
     },
     {
       "Tag": "Unsynced",
@@ -24,7 +27,10 @@
         "IsReady"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Unsynced",
@@ -38,7 +44,10 @@
         "FALSE"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -52,7 +61,10 @@
         "25"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -66,7 +78,10 @@
         "10"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Unsynced",
@@ -80,7 +95,10 @@
         "TRUE"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Comment",
@@ -92,7 +110,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": "<-- Boss / ボス #1 -->"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "<-- Boss / ボス #1 -->",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -106,7 +127,10 @@
         ""
       ],
       "Conditions": [],
-      "Note": "Gorynich"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Gorynich",
+      "Flags": "None"
     },
     {
       "Tag": "Comment",
@@ -118,7 +142,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": "<-- Trash Packs / 雑魚 -->"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "<-- Trash Packs / 雑魚 -->",
+      "Flags": "None"
     },
     {
       "Tag": "Unsynced",
@@ -132,7 +159,10 @@
         "FALSE"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -146,7 +176,10 @@
         ""
       ],
       "Conditions": [],
-      "Note": "Helps avoid janky pathing."
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Helps avoid janky pathing.",
+      "Flags": "None"
     },
     {
       "Tag": "Unsynced",
@@ -160,7 +193,10 @@
         "15"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Unsynced",
@@ -174,7 +210,10 @@
         "TRUE"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -186,7 +225,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -200,7 +242,10 @@
         "20"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -214,7 +259,10 @@
         "1000"
       ],
       "Conditions": [],
-      "Note": "Waits a second for the encounter to start."
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Waits a second for the encounter to start.",
+      "Flags": "None"
     },
     {
       "Tag": "Comment",
@@ -228,109 +276,10 @@
         "2003542"
       ],
       "Conditions": [],
-      "Note": "<-- Gowrow Encounter Loop -->"
-    },
-    {
-      "Tag": "None",
-      "Name": "Interactable",
-      "Position": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
-      },
-      "Arguments": [
-        "2003540"
-      ],
-      "Conditions": [
-        {
-          "$type": "AutoDuty.Data.PathActionConditionDistance, AutoDuty",
-          "origin": "Object",
-          "originId": 2985,
-          "originLoc": {
-            "X": 0.0,
-            "Y": 0.0,
-            "Z": 0.0
-          },
-          "target": "Object",
-          "targetId": 2003540,
-          "targetLoc": {
-            "X": 0.0,
-            "Y": 0.0,
-            "Z": 0.0
-          },
-          "operatorValue": "<",
-          "distance": 22.0
-        }
-      ],
-      "Note": "Bertha"
-    },
-    {
-      "Tag": "None",
-      "Name": "Interactable",
-      "Position": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
-      },
-      "Arguments": [
-        "2003542"
-      ],
-      "Conditions": [
-        {
-          "$type": "AutoDuty.Data.PathActionConditionDistance, AutoDuty",
-          "origin": "Object",
-          "originId": 2985,
-          "originLoc": {
-            "X": 0.0,
-            "Y": 0.0,
-            "Z": 0.0
-          },
-          "target": "Object",
-          "targetId": 2003542,
-          "targetLoc": {
-            "X": 0.0,
-            "Y": 0.0,
-            "Z": 0.0
-          },
-          "operatorValue": "<",
-          "distance": 21.0
-        }
-      ],
-      "Note": "Bertha"
-    },
-    {
-      "Tag": "None",
-      "Name": "Interactable",
-      "Position": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
-      },
-      "Arguments": [
-        "2003541"
-      ],
-      "Conditions": [
-        {
-          "$type": "AutoDuty.Data.PathActionConditionDistance, AutoDuty",
-          "origin": "Object",
-          "originId": 2985,
-          "originLoc": {
-            "X": 0.0,
-            "Y": 0.0,
-            "Z": 0.0
-          },
-          "target": "Object",
-          "targetId": 2003541,
-          "targetLoc": {
-            "X": 0.0,
-            "Y": 0.0,
-            "Z": 0.0
-          },
-          "operatorValue": "<",
-          "distance": 20.0
-        }
-      ],
-      "Note": "Bertha"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "<-- Gowrow Encounter Loop -->",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -344,21 +293,44 @@
         "1000"
       ],
       "Conditions": [],
-      "Note": "Waits for enemies to spawn."
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Waits for enemies to spawn.",
+      "Flags": "None"
     },
     {
       "Tag": "None",
-      "Name": "KillInRange",
+      "Name": "Wait",
       "Position": {
-        "X": 26.752941,
-        "Y": 0.08458257,
-        "Z": -143.82713
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0
       },
       "Arguments": [
-        "35"
+        "5000"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
+    },
+    {
+      "Tag": "None",
+      "Name": "Wait",
+      "Position": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0
+      },
+      "Arguments": [
+        "1000"
+      ],
+      "Conditions": [],
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -369,7 +341,7 @@
         "Z": 0.0
       },
       "Arguments": [
-        "-5"
+        "-1"
       ],
       "Conditions": [
         {
@@ -392,7 +364,27 @@
           "distance": 50.0
         }
       ],
-      "Note": "Loops until the encounter is done (a Jura Aevis spawns nearby)."
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Loops until the encounter is done (a Jura Aevis spawns nearby).",
+      "Flags": "None"
+    },
+    {
+      "Tag": "None",
+      "Name": "KillInRange",
+      "Position": {
+        "X": 26.752941,
+        "Y": 0.08458257,
+        "Z": -143.82713
+      },
+      "Arguments": [
+        "35"
+      ],
+      "Conditions": [],
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Comment",
@@ -404,7 +396,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": "<-- End Loop -->"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "<-- End Loop -->",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -418,7 +413,10 @@
         ""
       ],
       "Conditions": [],
-      "Note": "Helps avoid slightly janky pathing."
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Helps avoid slightly janky pathing.",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -430,7 +428,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Comment",
@@ -442,7 +443,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": "<-- Boss / ボス #2 -->"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "<-- Boss / ボス #2 -->",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -456,7 +460,10 @@
         "5000"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -470,7 +477,10 @@
         ""
       ],
       "Conditions": [],
-      "Note": "Cuca Fera"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Cuca Fera",
+      "Flags": "None"
     },
     {
       "Tag": "Comment",
@@ -482,7 +492,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": "<-- Trash Packs / 雑魚 -->"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "<-- Trash Packs / 雑魚 -->",
+      "Flags": "None"
     },
     {
       "Tag": "Unsynced",
@@ -496,7 +509,10 @@
         "FALSE"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -510,7 +526,10 @@
         "10"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -522,7 +541,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -534,7 +556,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -548,7 +573,10 @@
         "15"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Unsynced",
@@ -562,7 +590,10 @@
         "TRUE"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -576,7 +607,10 @@
         "2003546"
       ],
       "Conditions": [],
-      "Note": "Main Storage Vault Key"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Main Storage Vault Key",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -590,7 +624,10 @@
         "2003547"
       ],
       "Conditions": [],
-      "Note": "Main Storage Vault Gate"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Main Storage Vault Gate",
+      "Flags": "None"
     },
     {
       "Tag": "Comment",
@@ -602,7 +639,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": "<-- Boss / ボス #3 -->"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "<-- Boss / ボス #3 -->",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -616,7 +656,10 @@
         ""
       ],
       "Conditions": [],
-      "Note": "Giruveganaus"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Giruveganaus",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -637,7 +680,10 @@
           "value": 0
         }
       ],
-      "Note": "Goes back if the fight hasn't finished yet (if you one-shot the boss)."
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Goes back if the fight hasn't finished yet (if you one-shot the boss).",
+      "Flags": "None"
     }
   ],
   "Meta": {
@@ -658,6 +704,10 @@
       {
         "Version": 304,
         "Change": "Version update"
+      },
+      {
+        "Version": 402,
+        "Change": "new bossmodule for cannons"
       }
     ],
     "Notes": []
