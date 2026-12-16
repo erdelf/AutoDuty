@@ -6,6 +6,7 @@ using System.Numerics;
 
 namespace AutoDuty.Helpers
 {
+    using System;
     using System.Collections.Generic;
     using System.Linq;
     using Lumina.Excel.Sheets;
@@ -74,43 +75,62 @@ namespace AutoDuty.Helpers
         {
             foreach (TerritoryType territoryType in territoryTypes)
             {
-                LgbFile? lgbFile = GetLgbFile(territoryType);
+                LgbFile?[] lgbFiles = GetLgbFile(territoryType);
 
-                if (lgbFile == null) continue;
-
-                foreach (LayerCommon.Layer sLgbGroup in lgbFile.Layers)
+                foreach (LgbFile? lgbFile in lgbFiles)
                 {
-                    foreach (LayerCommon.InstanceObject instanceObject in sLgbGroup.InstanceObjects)
+                    if (lgbFile == null) 
+                        continue;
+
+                    foreach (LayerCommon.Layer sLgbGroup in lgbFile.Layers)
                     {
-                        if (instanceObject.AssetType != LayerEntryType.EventNPC)  
-                            continue;
-                    
-                        LayerCommon.ENPCInstanceObject eNPCInstanceObject = (LayerCommon.ENPCInstanceObject)instanceObject.Object;
-                        uint eNpcResidentDataId = eNPCInstanceObject.ParentData.ParentData.BaseId;
-                        
-                        if (eNpcResidentDataId == 0) 
-                            continue;
-
-                        ENpcResident? eNpcResident = Svc.Data.GetExcelSheet<ENpcResident>()?.GetRow(eNpcResidentDataId);
-                        ENpcBase?     eNpcBase     = Svc.Data.GetExcelSheet<ENpcBase>()?.GetRow(eNpcResidentDataId);
-                        
-                        if (eNpcBase == null || eNpcResident == null) 
-                            continue;
-
-                        cityENpcResidents.Add(new ENpcResidentData
+                        foreach (LayerCommon.InstanceObject instanceObject in sLgbGroup.InstanceObjects)
                         {
-                            DataId = eNpcResidentDataId,
-                            Name = eNpcResident.Value.Singular.ToString(),
-                            Position = new Vector3(instanceObject.Transform.Translation.X, instanceObject.Transform.Translation.Y, instanceObject.Transform.Translation.Z),
-                            TerritoryType = territoryType.RowId,
-                            NPCBase = eNpcBase.Value,
-                            NPCResident = eNpcResident.Value
-                        });
+                            if (instanceObject.AssetType != LayerEntryType.EventNPC)
+                                continue;
+
+                            LayerCommon.ENPCInstanceObject eNPCInstanceObject = (LayerCommon.ENPCInstanceObject)instanceObject.Object;
+                            uint                           eNpcResidentDataId = eNPCInstanceObject.ParentData.ParentData.BaseId;
+
+                            if (eNpcResidentDataId == 0)
+                                continue;
+
+                            ENpcResident? eNpcResident = Svc.Data.GetExcelSheet<ENpcResident>()?.GetRow(eNpcResidentDataId);
+                            ENpcBase?     eNpcBase     = Svc.Data.GetExcelSheet<ENpcBase>()?.GetRow(eNpcResidentDataId);
+
+                            if (eNpcBase == null || eNpcResident == null)
+                                continue;
+
+                            cityENpcResidents.Add(new ENpcResidentData
+                                                  {
+                                                      DataId        = eNpcResidentDataId,
+                                                      Name          = eNpcResident.Value.Singular.ToString(),
+                                                      Position      = new Vector3(instanceObject.Transform.Translation.X, instanceObject.Transform.Translation.Y, instanceObject.Transform.Translation.Z),
+                                                      TerritoryType = territoryType.RowId,
+                                                      NPCBase       = eNpcBase.Value,
+                                                      NPCResident   = eNpcResident.Value
+                                                  });
+                        }
                     }
                 }
             }
             
         }
-        private static LgbFile? GetLgbFile(TerritoryType territoryType) => Svc.Data.GetFile<LgbFile>($"bg/{territoryType.Bg.ToString()[..(territoryType.Bg.ToString().IndexOf("/level/") + 1)]}level/planevent.lgb");
+        private static LgbFile?[] GetLgbFile(TerritoryType territoryType)
+        {
+            try
+            {
+
+                return
+                [
+                    Svc.Data.GetFile<LgbFile>($"bg/{territoryType.Bg.ToString()[..(territoryType.Bg.ToString().IndexOf("/level/") + 1)]}level/planevent.lgb"),
+                    //Svc.Data.GetFile<LgbFile>($"bg/{territoryType.Bg.ToString()[..(territoryType.Bg.ToString().IndexOf("/level/") + 1)]}level/planner.lgb")
+                ];
+            }
+            catch (Exception e)
+            {
+                return [];
+            }
+        }
     }
 }
