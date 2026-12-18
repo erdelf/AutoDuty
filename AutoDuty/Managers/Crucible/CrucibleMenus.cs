@@ -443,6 +443,7 @@ namespace AutoDuty.Managers
                         ReaderXBMContentsItemShop.ItemEntry itemEntry = readerShop.ItemEntries[i];
                         if (itemEntry.Id == entry.ID)
                         {
+                            ADLogging.Info($"[Crucible] Shop: selling item {CrucibleItemData.NameOf(itemEntry.Id)} in slot {i}");
                             InstanceContentCrucible.SellItem((uint) i);
                             this.shopNext = now + ShopStep;
                             return;
@@ -454,6 +455,7 @@ namespace AutoDuty.Managers
                         ReaderXBMContentsItemShop.GearEntry gearEntry = readerShop.OwnedEntries[i];
                         if (gearEntry.Id == entry.ID)
                         {
+                            ADLogging.Info($"[Crucible] Shop: selling gear {CrucibleItemData.NameOf(gearEntry.Id)} in slot {i}");
                             InstanceContentCrucible.SellGear((uint)i);
                             this.shopNext = now + ShopStep;
                             return;
