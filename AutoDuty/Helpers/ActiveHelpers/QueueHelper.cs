@@ -1,4 +1,5 @@
-﻿using Dalamud.Plugin.Services;
+﻿using AutoDuty.Logging;
+using Dalamud.Plugin.Services;
 using ECommons;
 using ECommons.DalamudServices;
 using ECommons.Throttlers;
@@ -7,11 +8,14 @@ using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using AutoDuty.Logging;
 
 namespace AutoDuty.Helpers
 {
+    using Configurations;
+    using Dalamud.Game.Text.SeStringHandling;
+    using Dalamud.Memory;
     using Dalamud.Utility.Signatures;
+    using FFXIVClientStructs.FFXIV.Common.Lua;
     using FFXIVClientStructs.Interop;
     using FFXIVClientStructs.STD;
     using Lumina.Excel.Sheets;
@@ -19,7 +23,6 @@ namespace AutoDuty.Helpers
     using System;
     using System.Collections.Generic;
     using System.Linq;
-    using Configurations;
     using static Data.Classes;
 
     internal unsafe class QueueHelper : ActiveHelperBase<QueueHelper, LoopActionConfigBare>
@@ -248,7 +251,7 @@ namespace AutoDuty.Helpers
                 return;
             }
 
-            string? selectedDutyName = this._addonContentsFinder->AtkValues[18].GetValueAsString().Replace("\u0002\u001a\u0002\u0002\u0003", string.Empty).Replace("\u0002\u001a\u0002\u0001\u0003", string.Empty).Replace("\u0002\u001f\u0001\u0003", "\u2013");
+            string? selectedDutyName = MemoryHelper.ReadSeStringNullTerminated((nint) this._addonContentsFinder->AtkValues[18].String.Value).GetText();
             if (selectedDutyName != _content!.Name && !string.IsNullOrEmpty(selectedDutyName))
             {
                 ADLogging.Debug($"Queue Helper - We have {selectedDutyName} selected, not {_content.Name}, Clearing.");
