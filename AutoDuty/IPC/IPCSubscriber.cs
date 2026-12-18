@@ -65,6 +65,7 @@ internal static class AutoRetainer_IPCSubscriber
 internal static class BossMod_IPCSubscriber
 {
     internal static bool IsEnabled => IPCSubscriber_Common.IsReady("BossMod") || IPCSubscriber_Common.IsReady("BossModReborn");
+    internal static bool IsRebornEnabled => BossModReborn.Available;
 
     public static bool HasModuleByDataId(uint id) => BossMod.HasModuleByDataId(id);
     public static void DisableModule(string moduleName, bool disable)

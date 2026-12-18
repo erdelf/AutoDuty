@@ -236,7 +236,7 @@ public sealed class MainWindow : Window, IDisposable
 
         bool valid = (BossMod_IPCSubscriber.IsEnabled  || AutoDuty.Configuration.DutyConfig.UsingAlternativeBossPlugin)     &&
                      (VNavmesh_IPCSubscriber.IsEnabled || AutoDuty.Configuration.DutyConfig.UsingAlternativeMovementPlugin) &&
-                     (BossMod_IPCSubscriber.IsEnabled  || AutoDuty.Configuration.DutyConfig.UsingAlternativeRotationPlugin);
+                     ((BossMod_IPCSubscriber.IsEnabled && (!BossMod_IPCSubscriber.IsRebornEnabled || RSR_IPCSubscriber.IsEnabled || RSR_IPCSubscriber.IsEnabled)) || AutoDuty.Configuration.DutyConfig.UsingAlternativeRotationPlugin));
 
         if (!valid)
             openTab = "Info";
