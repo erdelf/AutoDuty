@@ -251,32 +251,30 @@ namespace AutoDuty.Helpers
                 return;
             }
 
-            string? selectedDutyName = MemoryHelper.ReadSeStringNullTerminated((nint) this._addonContentsFinder->AtkValues[18].String.Value).GetText();
-            if (selectedDutyName != _content!.Name && !string.IsNullOrEmpty(selectedDutyName))
+
+
+            StdVector<ContentsId> selected = AgentContentsFinder.Instance()->SelectedContent;
+            if (selected.Count > 1 || selected.Count == 1 && selected.First().Id != _content!.ContentFinderCondition)
             {
-                ADLogging.Debug($"Queue Helper - We have {selectedDutyName} selected, not {_content.Name}, Clearing.");
+                ADLogging.Debug($"Queue Helper - We have {selected.First().Id} selected, not {_content.Name}, Clearing.");
                 AddonHelper.FireCallBack((AtkUnitBase*)this._addonContentsFinder, true, 12, 1);
                 return;
             }
 
-            if (string.IsNullOrEmpty(selectedDutyName))
+            if (selected.Count == 0)
             {
                 ADLogging.Debug("Queue Helper - Checking Duty");
                 SelectDuty(this._addonContentsFinder);
                 return;
             }
 
-            if (selectedDutyName == _content.Name)
-            {
-                this._allConditionsMetToJoin = true;
-                ADLogging.Debug("Queue Helper - All Conditions Met, Clicking Join");
-                AddonHelper.FireCallBack((AtkUnitBase*)this._addonContentsFinder, true, 12, 0);
+            this._allConditionsMetToJoin = true;
+            ADLogging.Debug("Queue Helper - All Conditions Met, Clicking Join");
+            AddonHelper.FireCallBack((AtkUnitBase*)this._addonContentsFinder, true, 12, 0);
 
-                if(MultiboxUtility.Config is { MultiBox: true, Host: true })
-                    MultiboxUtility.Server.Queue();
-                return;
-            }
-            ADLogging.Debug("end");
+            if(MultiboxUtility.Config is { MultiBox: true, Host: true })
+                MultiboxUtility.Server.Queue();
+            return;
         }
 
         public delegate bool QueueNoviceTutorialDelegate(uint tutorialRowId);
