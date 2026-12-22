@@ -10,7 +10,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": "<-- Trash Packs / 雑魚 -->"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "<-- Trash Packs / 雑魚 -->",
+      "Flags": "None"
     },
     {
       "Tag": "Unsynced",
@@ -24,7 +27,10 @@
         "IsReady"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Unsynced",
@@ -38,7 +44,10 @@
         "FALSE"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -52,7 +61,10 @@
         "18"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -66,7 +78,10 @@
         "135"
       ],
       "Conditions": [],
-      "Note": "Treasure Coffer - AD will attempt to click it until it despawns because it's an Interactable step (since it's position is not static)."
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Treasure Coffer - AD will attempt to click it until it despawns because it's an Interactable step (since it's position is not static).",
+      "Flags": "None"
     },
     {
       "Tag": "Unsynced",
@@ -80,7 +95,10 @@
         "TRUE"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Comment",
@@ -92,7 +110,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": "<-- Boss / ボス #1 -->"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "<-- Boss / ボス #1 -->",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -106,7 +127,10 @@
         ""
       ],
       "Conditions": [],
-      "Note": "Teratotaur"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Teratotaur",
+      "Flags": "None"
     },
     {
       "Tag": "Comment",
@@ -118,7 +142,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": "<-- Trash Packs / 雑魚 -->"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "<-- Trash Packs / 雑魚 -->",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -132,7 +159,10 @@
         ""
       ],
       "Conditions": [],
-      "Note": "Helps avoid getting stuck in the doorway."
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Helps avoid getting stuck in the doorway.",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -146,7 +176,10 @@
         ""
       ],
       "Conditions": [],
-      "Note": "Helps avoid getting stuck in the doorway."
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Helps avoid getting stuck in the doorway.",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -160,7 +193,10 @@
         "2000415"
       ],
       "Conditions": [],
-      "Note": "The Flame of Magic"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "The Flame of Magic",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -174,7 +210,10 @@
         "2000416"
       ],
       "Conditions": [],
-      "Note": "The Fruit of Knowledge"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "The Fruit of Knowledge",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -188,7 +227,10 @@
         ""
       ],
       "Conditions": [],
-      "Note": "Helps avoid getting stuck in the doorway."
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Helps avoid getting stuck in the doorway.",
+      "Flags": "None"
     },
     {
       "Tag": "Unsynced",
@@ -202,7 +244,10 @@
         "FALSE"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -214,7 +259,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -228,7 +276,10 @@
         "FALSE"
       ],
       "Conditions": [],
-      "Note": "Hops over the ledge."
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Hops over the ledge.",
+      "Flags": "None"
     },
     {
       "Tag": "Unsynced",
@@ -242,7 +293,10 @@
         "48"
       ],
       "Conditions": [],
-      "Note": "Ensures The Condemned is killed for the GC Hunting Log."
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Ensures The Condemned is killed for the GC Hunting Log.",
+      "Flags": "None"
     },
     {
       "Tag": "Unsynced",
@@ -256,7 +310,10 @@
         "TRUE"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Comment",
@@ -268,7 +325,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": "<-- Boss / ボス #2 -->"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "<-- Boss / ボス #2 -->",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -282,7 +342,10 @@
         ""
       ],
       "Conditions": [],
-      "Note": "Temple Guardian"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Temple Guardian",
+      "Flags": "None"
     },
     {
       "Tag": "Comment",
@@ -294,7 +357,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": "<-- Trash Packs / 雑魚 -->"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "<-- Trash Packs / 雑魚 -->",
+      "Flags": "None"
     },
     {
       "Tag": "Unsynced",
@@ -308,7 +374,10 @@
         "FALSE"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Unsynced",
@@ -322,7 +391,10 @@
         "35"
       ],
       "Conditions": [],
-      "Note": "Ensures The Condemned is killed for the GC Hunting Log."
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Ensures The Condemned is killed for the GC Hunting Log.",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -336,7 +408,10 @@
         "15"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -350,7 +425,10 @@
         "15"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Comment",
@@ -362,7 +440,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": "<-- The other Treasure Coffers around here are skipped... -->"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "<-- The other Treasure Coffers around here are skipped... -->",
+      "Flags": "None"
     },
     {
       "Tag": "Comment",
@@ -374,7 +455,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": "<-- ...because they only contain Elemental Shards. -->"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "<-- ...because they only contain Elemental Shards. -->",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -388,7 +472,10 @@
         "2000421"
       ],
       "Conditions": [],
-      "Note": "Stone Pedestal"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Stone Pedestal",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -402,21 +489,50 @@
         "1"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
       "Name": "MoveTo",
       "Position": {
-        "X": 123.25183,
+        "X": 122.73205,
         "Y": -4.0,
-        "Z": 20.591078
+        "Z": 19.887089
       },
       "Arguments": [
         ""
       ],
       "Conditions": [],
-      "Note": "Helps avoid getting stuck in the doorway."
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Helps avoid getting stuck in the doorway.",
+      "Flags": "None"
+    },
+    {
+      "Tag": "Treasure",
+      "Name": "ModifyIndex",
+      "Position": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0
+      },
+      "Arguments": [
+        "-3"
+      ],
+      "Conditions": [
+        {
+          "$type": "AutoDuty.Data.PathActionConditionCollision, AutoDuty",
+          "type": "CollisionBox",
+          "id": 15859751074136064
+        }
+      ],
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Goes back if you still have the Fruit of Knowledge.",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -428,7 +544,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -442,7 +561,10 @@
         "FALSE"
       ],
       "Conditions": [],
-      "Note": "Helps avoid slightly janky pathing."
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Helps avoid slightly janky pathing.",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -456,7 +578,10 @@
         "15"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Unsynced",
@@ -470,7 +595,10 @@
         "TRUE"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -484,7 +612,10 @@
         "2000428"
       ],
       "Conditions": [],
-      "Note": "Right Pan"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Right Pan",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -505,7 +636,10 @@
           "operatorValue": ">"
         }
       ],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -519,7 +653,10 @@
         "200"
       ],
       "Conditions": [],
-      "Note": "Gives a moment for the item to actually leave your inventory."
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Gives a moment for the item to actually leave your inventory.",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -540,7 +677,10 @@
           "operatorValue": ">"
         }
       ],
-      "Note": "Goes back if you still have the Fruit of Knowledge."
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Goes back if you still have the Fruit of Knowledge.",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -554,7 +694,10 @@
         "2000427"
       ],
       "Conditions": [],
-      "Note": "Left Pan"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Left Pan",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -575,7 +718,10 @@
           "operatorValue": ">"
         }
       ],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -589,7 +735,10 @@
         "200"
       ],
       "Conditions": [],
-      "Note": "Gives a moment for the item to actually leave your inventory."
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Gives a moment for the item to actually leave your inventory.",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -610,7 +759,10 @@
           "operatorValue": ">"
         }
       ],
-      "Note": "Goes back if you still have the Flame of Knowledge."
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Goes back if you still have the Flame of Knowledge.",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -624,7 +776,10 @@
         "2000658"
       ],
       "Conditions": [],
-      "Note": "The Scales of Judgment"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "The Scales of Judgment",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -645,7 +800,10 @@
           "value": 1
         }
       ],
-      "Note": "Goes back if The Scales of Judgment weren't properly interacted with."
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Goes back if The Scales of Judgment weren't properly interacted with.",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -666,7 +824,10 @@
           "value": 0
         }
       ],
-      "Note": "Skips ahead if the Treasure Room is inaccessible."
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Skips ahead if the Treasure Room is inaccessible.",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -680,7 +841,10 @@
         ""
       ],
       "Conditions": [],
-      "Note": "Extra step in case one is skipped while watching the Boss cutscene."
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Extra step in case one is skipped while watching the Boss cutscene.",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -692,7 +856,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -704,7 +871,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Treasure",
@@ -716,7 +886,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "Comment",
@@ -728,7 +901,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": "<-- Boss / ボス #3 -->"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "<-- Boss / ボス #3 -->",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -742,7 +918,10 @@
         ""
       ],
       "Conditions": [],
-      "Note": "Adjudicator"
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "Adjudicator",
+      "Flags": "None"
     }
   ],
   "Meta": {
@@ -759,6 +938,10 @@
       {
         "Version": 304,
         "Change": "Version update"
+      },
+      {
+        "Version": 406,
+        "Change": "Safeguard for Treasure chest"
       }
     ],
     "Notes": []
