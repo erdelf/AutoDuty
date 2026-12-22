@@ -1346,7 +1346,7 @@ public sealed class AutoDuty : IDalamudPlugin
 
         if (MultiboxUtility.MultiboxBlockingNextStep)
         {
-            if (PartyHelper.PartyInCombat() && (Plugin.DutyData?.StopForCombat ?? true))
+            if (PlayerHelper.InCombat && (Plugin.DutyData?.StopForCombat ?? true))
             {
                 if (Configuration is { DutyConfig: { AutoManageRotationPluginState: true, UsingAlternativeRotationPlugin: false } })
                     this.SetRotationPluginSettings(true);
@@ -1467,7 +1467,7 @@ public sealed class AutoDuty : IDalamudPlugin
             }
         }
 
-        if (PartyHelper.PartyInCombat() && (Plugin.DutyData?.StopForCombat ?? true))
+        if (PlayerHelper.InCombat && (Plugin.DutyData?.StopForCombat ?? true))
         {
             if (Configuration is { DutyConfig: { AutoManageRotationPluginState: true, UsingAlternativeRotationPlugin: false } })
                 this.SetRotationPluginSettings(true);
@@ -1586,7 +1586,7 @@ public sealed class AutoDuty : IDalamudPlugin
             }
         }
 
-        if (PartyHelper.PartyInCombat())
+        if (PlayerHelper.InCombat)
         {
             if (Plugin.pathAction?.Name != "Boss")
             {
@@ -1655,7 +1655,7 @@ public sealed class AutoDuty : IDalamudPlugin
                 VNavmesh_IPCSubscriber.Path_Stop();
             }
         }
-        else if (!PartyHelper.PartyInCombat() && !VNavmesh_IPCSubscriber.SimpleMove_PathfindInProgress)
+        else if (!PlayerHelper.InCombat && !VNavmesh_IPCSubscriber.SimpleMove_PathfindInProgress)
         {
             BossMod_IPCSubscriber.SetRange(Configuration.DutyConfig.BossMod.MaxDistanceToTargetFloat);
 

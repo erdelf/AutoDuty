@@ -120,18 +120,7 @@ namespace AutoDuty.Helpers
 
         internal static unsafe bool IsMoving => AgentMap.Instance()->IsPlayerMoving;
 
-        internal static unsafe bool InCombat => Svc.Condition[ConditionFlag.InCombat];
-
-
-        /*internal static unsafe short GetCurrentItemLevelFromGearSet(int gearsetId = -1, bool updateGearsetBeforeCheck = true)
-        {
-            RaptureGearsetModule* gearsetModule = RaptureGearsetModule.Instance();
-            if (gearsetId < 0)
-                gearsetId = gearsetModule->CurrentGearsetIndex;
-            if (updateGearsetBeforeCheck)
-                gearsetModule->UpdateGearset(gearsetId);
-            return gearsetModule->GetGearset(gearsetId)->ItemLevel;
-        }*/
+        internal static unsafe bool InCombat => Svc.Condition[ConditionFlag.InCombat] || PartyHelper.PartyInCombat();
 
         internal static Job GetJob() => Player.Available ? Player.Job : Plugin.jobLastKnown;
 
