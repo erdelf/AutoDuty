@@ -634,7 +634,7 @@ namespace AutoDuty.Windows
 
                     if (VNavmesh_IPCSubscriber.IsEnabled && BossMod_IPCSubscriber.IsEnabled)
                     {
-                        if (PlayerHelper.IsReady)
+                        if (PlayerHelper.CanQueue)
                             switch (Configuration.Meta.AutoDutyModeEnum)
                             {
                                 case AutoDutyMode.Looping:
