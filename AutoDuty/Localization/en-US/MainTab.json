@@ -75,7 +75,7 @@
       "Menus": "Board Menus",
       "ShopSettings": "Shop Settings",
       "ShopOrderHelp": "Top is bought first · Drag the handle or type a new # to move an item · Hover a name for details",
-      "BeastTierOrderHelp": "Top is bought first · Drag the handle or type a new # to move an item · Hover a name for details",
+      "BeastTierOrderHelp": "Top is picked first · Drag the handle or type a new # to move an item · Hover a name for details",
       "ShopItem": "Item",
       "ShopItemType": "Type",
       "ShopItemBlocked": "Block",
