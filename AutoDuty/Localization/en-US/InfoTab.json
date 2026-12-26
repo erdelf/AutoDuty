@@ -9,6 +9,7 @@
     "PunishDiscord": "Punish Discord",
     "Install": "Install",
     "RequiredPlugins": "Required Plugins",
+    "OrPlugin": "or {0}",
     "CombatPlugins": "Combat Plugins",
     "CombatPluginsNote": "Hotly debated, pick your favorite. You can configure it in the config",
     "RecommendedPlugins": "Recommended Plugins",

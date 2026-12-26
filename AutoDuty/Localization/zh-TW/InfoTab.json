@@ -9,6 +9,7 @@
     "PunishDiscord": "Punish Discord",
     "Install": "安裝",
     "RequiredPlugins": "必要前置插件",
+    "OrPlugin": "或 {0}",
     "CombatPlugins": "戰鬥插件",
     "CombatPluginsNote": "請依個人偏好選擇，並可在設定中進一步調整。",
     "RecommendedPlugins": "推薦插件",

@@ -234,9 +234,9 @@ public sealed class MainWindow : Window, IDisposable
         ImGui.BeginTabBar(id, flags);
 
 
-        bool valid = (BossMod_IPCSubscriber.IsEnabled  || AutoDuty.Configuration.DutyConfig.UsingAlternativeBossPlugin)     &&
+        bool valid = (BossModHelper.IsAnyEnabled      || AutoDuty.Configuration.DutyConfig.UsingAlternativeBossPlugin)     &&
                      (VNavmesh_IPCSubscriber.IsEnabled || AutoDuty.Configuration.DutyConfig.UsingAlternativeMovementPlugin) &&
-                     ((BossMod_IPCSubscriber.IsEnabled && (!BossMod_IPCSubscriber.IsRebornEnabled || Wrath_IPCSubscriber.IsEnabled || RSR_IPCSubscriber.IsEnabled)) || AutoDuty.Configuration.DutyConfig.UsingAlternativeRotationPlugin);
+                     ((BossModHelper.IsAnyEnabled && (BossMod_IPCSubscriber.IsEnabled || Wrath_IPCSubscriber.IsEnabled || RSR_IPCSubscriber.IsEnabled)) || AutoDuty.Configuration.DutyConfig.UsingAlternativeRotationPlugin);
 
         if (!valid)
             openTab = "Info";

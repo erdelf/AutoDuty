@@ -200,7 +200,7 @@ namespace AutoDuty.Windows
                     DrawPathSelection();
                     if (!Plugin.States.HasFlag(PluginState.Looping) && !Plugin.Overlay.IsOpen)
                         MainWindow.GotoAndActions();
-                    using (ImRaii.Disabled(!VNavmesh_IPCSubscriber.IsEnabled || !InDungeon || !VNavmesh_IPCSubscriber.Nav_IsReady || !BossMod_IPCSubscriber.IsEnabled))
+                    using (ImRaii.Disabled(!VNavmesh_IPCSubscriber.IsEnabled || !InDungeon || !VNavmesh_IPCSubscriber.Nav_IsReady || !BossModHelper.IsEnabled))
                     {
                         using (ImRaii.Disabled(!InDungeon || !ContentPathsManager.DictionaryPaths.ContainsKey(Plugin.CurrentTerritoryContent.TerritoryType)))
                         {
@@ -244,8 +244,8 @@ namespace AutoDuty.Windows
                         if (!ImGui.BeginListBox("##MainList", new Vector2(ImGui.GetContentRegionAvail().X, ImGui.GetContentRegionAvail().Y))) return;
 
                         if ((VNavmesh_IPCSubscriber.IsEnabled || Configuration.DutyConfig.UsingAlternativeMovementPlugin) &&
-                            (BossMod_IPCSubscriber.IsEnabled  || Configuration.DutyConfig.UsingAlternativeBossPlugin)     &&
-                            (RSR_IPCSubscriber.IsEnabled      || BossMod_IPCSubscriber.IsEnabled || Configuration.DutyConfig.UsingAlternativeRotationPlugin))
+                            (BossModHelper.IsEnabled          || Configuration.DutyConfig.UsingAlternativeBossPlugin)     &&
+                            (RSR_IPCSubscriber.IsEnabled      || BossModHelper.IsEnabled || Configuration.DutyConfig.UsingAlternativeRotationPlugin))
                         {
                             foreach ((PathAction Value, int Index) item in Plugin.Actions.Select((Value, Index) => (Value, Index))) item.Value.DrawCustomText(item.Index, () => ItemClicked(item));
                             //var text = item.Value.Name.StartsWith("<--", StringComparison.InvariantCultureIgnoreCase) ? item.Value.Note : $"{item.Value.ToCustomString()}";
@@ -271,9 +271,9 @@ namespace AutoDuty.Windows
                         {
                             if (!VNavmesh_IPCSubscriber.IsEnabled && !Configuration.DutyConfig.UsingAlternativeMovementPlugin)
                                 ImGui.TextColored(new Vector4(255, 0, 0, 1), Loc.Get("MainTab.RequiresVNavmesh"));
-                            if (!BossMod_IPCSubscriber.IsEnabled && !Configuration.DutyConfig.UsingAlternativeBossPlugin)
+                            if (!BossModHelper.IsEnabled && !Configuration.DutyConfig.UsingAlternativeBossPlugin)
                                 ImGui.TextColored(new Vector4(255, 0, 0, 1), Loc.Get("MainTab.RequiresBossMod"));
-                            if (!Wrath_IPCSubscriber.IsEnabled && !RSR_IPCSubscriber.IsEnabled && !BossMod_IPCSubscriber.IsEnabled && !Configuration.DutyConfig.UsingAlternativeRotationPlugin)
+                            if (!Wrath_IPCSubscriber.IsEnabled && !RSR_IPCSubscriber.IsEnabled && !BossModHelper.IsEnabled && !Configuration.DutyConfig.UsingAlternativeRotationPlugin)
                                 ImGui.TextColored(new Vector4(255, 0, 0, 1), Loc.Get("MainTab.RequiresRotation"));
                         }
                         ImGui.EndListBox();
@@ -632,7 +632,7 @@ namespace AutoDuty.Windows
                     if (!ImGui.BeginListBox("##DutyList", new Vector2(ImGui.GetContentRegionAvail().X, ImGui.GetContentRegionAvail().Y))) 
                         return;
 
-                    if (VNavmesh_IPCSubscriber.IsEnabled && BossMod_IPCSubscriber.IsEnabled)
+                    if (VNavmesh_IPCSubscriber.IsEnabled && BossModHelper.IsEnabled)
                     {
                         if (PlayerHelper.CanQueue)
                             switch (Configuration.Meta.AutoDutyModeEnum)
@@ -904,7 +904,7 @@ namespace AutoDuty.Windows
                     {
                         if (!VNavmesh_IPCSubscriber.IsEnabled)
                             ImGuiEx.TextWrapped(new Vector4(255, 0, 0, 1), Loc.Get("MainTab.RequiresVNavmeshAlt"));
-                        if (!BossMod_IPCSubscriber.IsEnabled)
+                        if (!BossModHelper.IsEnabled)
                             ImGuiEx.TextWrapped(new Vector4(255, 0, 0, 1), Loc.Get("MainTab.RequiresBossModAlt"));
                     }
                     ImGui.EndListBox();

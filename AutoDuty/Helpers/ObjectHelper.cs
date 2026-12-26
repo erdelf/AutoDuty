@@ -123,7 +123,7 @@ namespace AutoDuty.Helpers
         //From RotationSolver
         internal static bool IsBossFromIcon(IGameObject gameObject) => GetObjectNPC(gameObject)?.Rank is 1 or 2 or 6;
 
-        internal static bool IsBoss(IGameObject gameObject) => IsBossFromIcon(gameObject) || BossMod_IPCSubscriber.HasModuleByDataId(gameObject.BaseId);
+        internal static bool IsBoss(IGameObject gameObject) => IsBossFromIcon(gameObject) || BossModHelper.HasModuleByDataId(gameObject.BaseId);
 
         internal static unsafe void InteractWithObject(IGameObject? gameObject, bool face = true)
         {
