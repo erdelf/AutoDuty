@@ -31,6 +31,13 @@
             All                  = 3
         }
 
+        public enum BossModPlugin
+        {
+            Auto          = 0,
+            BossMod       = 1,
+            BossModReborn = 2
+        }
+
         [Flags]
         public enum JobWithRole
         {
@@ -366,6 +373,7 @@
             Pandora              = 1 << 10,
             GlamourLog           = 1 << 11,
             Knightshopper        = 1 << 12,
+            BossModReborn        = 1 << 13,
         }
 
         public enum ConditionType

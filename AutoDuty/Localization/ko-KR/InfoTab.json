@@ -9,6 +9,7 @@
     "PunishDiscord": "Punish Discord",
     "Install": "설치",
     "RequiredPlugins": "필수 플러그인",
+    "OrPlugin": "또는 {0}",
     "CombatPlugins": "전투 플러그인",
     "CombatPluginsNote": "선호도가 다를 수 있으므로 원하는 것을 선택하여 설정에서 설정하세요",
     "RecommendedPlugins": "권장 플러그인",

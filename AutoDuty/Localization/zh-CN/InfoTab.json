@@ -9,6 +9,7 @@
     "PunishDiscord": "Punish Discord",
     "Install": "安装",
     "RequiredPlugins": "前置依赖插件",
+    "OrPlugin": "或 {0}",
     "CombatPlugins": "战斗/输出插件",
     "CombatPluginsNote": "萝卜青菜各有所爱，请选择你最顺手的一个（可在 Config 中切换）：",
     "RecommendedPlugins": "推荐搭配插件",

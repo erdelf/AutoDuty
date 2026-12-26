@@ -52,7 +52,7 @@
         "TargetingNonTank": "目标选择 | 非坦克："
       },
       "AutoManageBMAI": "自动管理 BossMod AI 设置",
-      "AutoManageBMAIHelp": "AutoDuty 将在每次副本开始时启用 BMAI 及你配置的任何选项。",
+      "AutoManageBMAIHelp": "AutoDuty 将在每次副本开始时启用 BMAI 及你配置的任何选项。\n*Auto 将使用已启用的 BossMod；若两者均已启用，则优先使用普通版 BossMod",
       "BMAI": {
         "Header": "> BMAI 配置选项 <",
         "UpdatePresets": "更新预设",
