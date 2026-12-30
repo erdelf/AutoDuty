@@ -241,7 +241,7 @@ internal static class Stylist_IPCSubscriber
 
 internal static class VNavmesh_IPCSubscriber
 {
-    internal static bool IsEnabled => IPCSubscriber_Common.IsReady("vnavmesh");
+    internal static bool IsEnabled => PluginInterface.GetIpcSubscriber<bool>("vnavmesh.Nav.IsReady").HasFunction;
 
     internal static void  Path_Stop()                                 => Vnavmesh.Stop();
     internal static bool  Nav_IsReady                                 => Vnavmesh.IsReady();
