@@ -1,7 +1,7 @@
 {
   "Actions": [
     {
-      "Tag": "Unsynced",
+      "Tag": "None",
       "Name": "StopForCombat",
       "Position": {
         "X": 0.0,
@@ -12,7 +12,10 @@
         "false"
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -24,418 +27,10 @@
       },
       "Arguments": [],
       "Conditions": [],
-      "Note": ""
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "BossMod",
-      "Position": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
-      },
-      "Arguments": [
-        "on"
-      ],
-      "Conditions": [],
-      "Note": ""
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "Wait",
-      "Position": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
-      },
-      "Arguments": [
-        "25000"
-      ],
-      "Conditions": [],
-      "Note": "allow time for melees to kill stuff before stopping AI"
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "BossMod",
-      "Position": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
-      },
-      "Arguments": [
-        "off"
-      ],
-      "Conditions": [],
-      "Note": ""
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "Wait",
-      "Position": {
-        "X": -14.147824,
-        "Y": 0.20295143,
-        "Z": 19.137663
-      },
-      "Arguments": [
-        "1000"
-      ],
-      "Conditions": [],
-      "Note": ""
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "ConditionAction",
-      "Position": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
-      },
-      "Arguments": [
-        "ObjectData;2005545;IsTargetable;false",
-        "ModifyIndex;-1"
-      ],
-      "Conditions": [],
-      "Note": ""
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "Interactable",
-      "Position": {
-        "X": -14.147824,
-        "Y": 0.20295143,
-        "Z": 19.137663
-      },
-      "Arguments": [
-        "2005545"
-      ],
-      "Conditions": [],
-      "Note": "Dragonkiller"
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "BossMod",
-      "Position": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
-      },
-      "Arguments": [
-        "off"
-      ],
-      "Conditions": [],
-      "Note": ""
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "Interactable",
-      "Position": {
-        "X": -13.2553,
-        "Y": 0.20263457,
-        "Z": -17.338472
-      },
-      "Arguments": [
-        "2005544"
-      ],
-      "Conditions": [],
-      "Note": "Dragonkiller"
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "BossMod",
-      "Position": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
-      },
-      "Arguments": [
-        "off"
-      ],
-      "Conditions": [],
-      "Note": ""
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "Wait",
-      "Position": {
-        "X": -0.17507425,
-        "Y": 0.08412838,
-        "Z": -5.4239273
-      },
-      "Arguments": [
-        "500"
-      ],
-      "Conditions": [],
-      "Note": ""
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "ConditionAction",
-      "Position": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
-      },
-      "Arguments": [
-        "ObjectData;4423;IsTargetable;false",
-        "ModifyIndex;-1"
-      ],
-      "Conditions": [],
-      "Note": "Chitin Carapace (4421)"
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "BossMod",
-      "Position": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
-      },
-      "Arguments": [
-        "on"
-      ],
-      "Conditions": [],
-      "Note": ""
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "WaitFor",
-      "Position": {
-        "X": 3.5999997,
-        "Y": -0.25,
-        "Z": -4.9
-      },
-      "Arguments": [
-        "ConditionFlag;48;true"
-      ],
-      "Conditions": [],
-      "Note": "Wait for jumping from the shell"
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "WaitFor",
-      "Position": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
-      },
-      "Arguments": [
-        "IsReady"
-      ],
-      "Conditions": [],
-      "Note": "and land before moving..."
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "Wait",
-      "Position": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
-      },
-      "Arguments": [
-        "250"
-      ],
-      "Conditions": [],
-      "Note": ""
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "ConditionAction",
-      "Position": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
-      },
-      "Arguments": [
-        "ObjectData;3834;IsTargetable;true",
-        "ModifyIndex;+2"
-      ],
-      "Conditions": [],
-      "Note": "Vapor Bubble"
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "ModifyIndex",
-      "Position": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
-      },
-      "Arguments": [
-        "-2"
-      ],
-      "Conditions": [],
-      "Note": "allow ai for melees untill the bubbles show up"
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "Wait",
-      "Position": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
-      },
-      "Arguments": [
-        "5000"
-      ],
-      "Conditions": [],
-      "Note": ""
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "BossMod",
-      "Position": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
-      },
-      "Arguments": [
-        "off"
-      ],
-      "Conditions": [],
-      "Note": "back to the scripted events"
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "Wait",
-      "Position": {
-        "X": -16.15,
-        "Y": 0.2,
-        "Z": 7.6399975
-      },
-      "Arguments": [
-        "100"
-      ],
-      "Conditions": [],
-      "Note": "Wait away from the edge to maybe survive the random KB"
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "ConditionAction",
-      "Position": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
-      },
-      "Arguments": [
-        "ObjectData;2005545;IsTargetable;false",
-        "ModifyIndex;-1"
-      ],
-      "Conditions": [],
-      "Note": ""
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "ChatCommand",
-      "Position": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
-      },
-      "Arguments": [
-        "/ac Sprint"
-      ],
-      "Conditions": [],
-      "Note": ""
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "Interactable",
-      "Position": {
-        "X": -14.15,
-        "Y": 0.2,
-        "Z": 19.14
-      },
-      "Arguments": [
-        "2005545"
-      ],
-      "Conditions": [],
-      "Note": "Dragonkiller"
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "BossMod",
-      "Position": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
-      },
-      "Arguments": [
-        "off"
-      ],
-      "Conditions": [],
-      "Note": ""
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "Interactable",
-      "Position": {
-        "X": -13.26,
-        "Y": 0.2,
-        "Z": -17.34
-      },
-      "Arguments": [
-        "2005544"
-      ],
-      "Conditions": [],
-      "Note": "Dragonkiller"
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "BossMod",
-      "Position": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
-      },
-      "Arguments": [
-        "off"
-      ],
-      "Conditions": [],
-      "Note": ""
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "Wait",
-      "Position": {
-        "X": -0.18,
-        "Y": 0.08,
-        "Z": -5.42
-      },
-      "Arguments": [
-        "500"
-      ],
-      "Conditions": [],
-      "Note": ""
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "ConditionAction",
-      "Position": {
-        "X": 0.0,
-        "Y": 0.0,
-        "Z": 0.0
-      },
-      "Arguments": [
-        "ObjectData;4424;IsTargetable;false",
-        "ModifyIndex;-1"
-      ],
-      "Conditions": [],
-      "Note": "Corona (4422)"
-    },
-    {
-      "Tag": "Unsynced",
-      "Name": "StopForCombat",
-      "Position": {
-        "X": 3.5999997,
-        "Y": -0.25,
-        "Z": -4.9
-      },
-      "Arguments": [
-        "true"
-      ],
-      "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     },
     {
       "Tag": "None",
@@ -449,7 +44,10 @@
         ""
       ],
       "Conditions": [],
-      "Note": ""
+      "ConditionsWhile": [],
+      "ConditionsUntil": [],
+      "Note": "",
+      "Flags": "None"
     }
   ],
   "Meta": {
@@ -478,6 +76,14 @@
       {
         "Version": 304,
         "Change": "Version update"
+      },
+      {
+        "Version": 410,
+        "Change": ""
+      },
+      {
+        "Version": 410,
+        "Change": "Remove custom pathing, both bossmods have modules now and potentially conflits with the AD pathing"
       }
     ],
     "Notes": []
