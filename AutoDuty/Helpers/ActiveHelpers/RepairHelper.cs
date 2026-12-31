@@ -28,7 +28,7 @@ namespace AutoDuty.Helpers
 
         internal override void Start()
         {
-            if (!InventoryHelper.CanRepair(99))
+            if (!InventoryHelper.CanRepair(this.ActionConfig.AutoRepairPct))
                 return;
 
             base.Start();

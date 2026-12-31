@@ -304,8 +304,6 @@ public class RepairLoopActionConfig : ActiveLoopActionConfig<RepairHelper, Repai
 
     private static string preferredNPCSearchInput = "";
 
-    public override bool ShouldRun() => base.ShouldRun() && InventoryHelper.CanRepair(this.AutoRepairPct);
-
     public override void OnGuiSettings()
     {
         if (ImGui.RadioButton(Loc.Get("LoopActions.Repair.Self"), this.AutoRepairSelf))
