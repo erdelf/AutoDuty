@@ -246,7 +246,7 @@ namespace AutoDuty.Managers
         }
 
         public void BossMod(PathAction action) => 
-            BossMod_IPCSubscriber.SetMovement(action.Arguments[0].Equals("on", StringComparison.InvariantCultureIgnoreCase));
+            BossModHelper.SetMovement(action.Arguments[0].Equals("on", StringComparison.InvariantCultureIgnoreCase));
 
         public void ModifyIndex(PathAction action)
         {
@@ -308,7 +308,7 @@ namespace AutoDuty.Managers
                 return;
 
             Plugin.DutyData?.StopForCombat = stop;
-            taskManager.Enqueue(() => BossMod_IPCSubscriber.SetMovement(stop), "StopForCombat");
+            taskManager.Enqueue(() => BossModHelper.SetMovement(stop), "StopForCombat");
             if (stop && waitAfter)
                 this.Wait(500);
         }
@@ -551,7 +551,7 @@ namespace AutoDuty.Managers
             
             Plugin.action = $"Killing in {range}y";
 
-            taskManager.Enqueue(() => BossMod_IPCSubscriber.SetMovement(true), "KillInRange-StopForCombat");
+            taskManager.Enqueue(() => BossModHelper.SetMovement(true), "KillInRange-StopForCombat");
 
             taskManager.Enqueue(() =>
                                 {
@@ -582,7 +582,7 @@ namespace AutoDuty.Managers
             taskManager.Enqueue(() =>
                                 {
                                     if(!Plugin.DutyData?.StopForCombat ?? true)
-                                        BossMod_IPCSubscriber.SetMovement(false);
+                                        BossModHelper.SetMovement(false);
                                 }, "KillInRange-StopForCombat");
             taskManager.Enqueue(() => Plugin.action = "");
         }
@@ -636,11 +636,11 @@ namespace AutoDuty.Managers
         }
         private unsafe void Interactable(IGameObject? gameObject)
         {
-            taskManager.Enqueue(() => BossMod_IPCSubscriber.SetMovement(false));
+            taskManager.Enqueue(() => BossModHelper.SetMovement(false));
             taskManager.Enqueue(() => InteractableCheck(gameObject), "Interactable-InteractableCheck");
             taskManager.Enqueue(() => IsCasting, "Interactable-WaitIsCasting", new TaskManagerConfiguration(500));
             taskManager.Enqueue(() => !IsCasting, "Interactable-WaitNotIsCasting");
-            taskManager.Enqueue(() => BossMod_IPCSubscriber.SetMovement(true));
+            taskManager.Enqueue(() => BossModHelper.SetMovement(true));
             taskManager.EnqueueDelay(100);
             taskManager.Enqueue(() =>
             {
@@ -733,7 +733,7 @@ namespace AutoDuty.Managers
                 return true;
 
             if (EzThrottler.Throttle("PositionalChecker", 25) && ReflectionHelper.Avarice_Reflection.PositionalChanged(out Positional positional))
-                BossMod_IPCSubscriber.SetPositional(positional);
+                BossModHelper.SetPositional(positional);
             
             return false;
         }
@@ -879,7 +879,7 @@ namespace AutoDuty.Managers
 
         public void DisableBMModule(PathAction action)
         {
-            BossMod_IPCSubscriber.DisableModule(action.Arguments[0], bool.Parse(action.Arguments[1]));
+            BossModHelper.DisableModule(action.Arguments[0], bool.Parse(action.Arguments[1]));
         }
 
         public unsafe void Collision(PathAction action)
@@ -1166,9 +1166,9 @@ namespace AutoDuty.Managers
 
                                                         
                                                         if(Player.Object != null && Player.Object.Health < 0.75f)
-                                                            BossMod_IPCSubscriber.SetPreset("AutoDuty", Resources.AutoDutyPreset);
+                                                            BossModHelper.SetPreset("AutoDuty", Resources.AutoDutyPreset);
                                                         else
-                                                            BossMod_IPCSubscriber.SetPreset("AutoDuty Passive", Resources.AutoDutyPassivePreset);
+                                                            BossModHelper.SetPreset("AutoDuty Passive", Resources.AutoDutyPassivePreset);
                                                         return false;
                                                     }
                                                     return true;

@@ -719,7 +719,7 @@ public static class ConfigTab
             {
                 ImGui.SameLine(0, 5);
                 ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X / 3 * 2);
-                if (ImGui.BeginCombo("##RotationPluginSelection", Configuration.DutyConfig.RotationPlugin.ToCustomString()))
+                if (ImGui.BeginCombo("##RotationPluginSelection", BossModHelper.RotationPlugin.ToCustomString()))
                 {
                     foreach (RotationPlugin rotationPlugin in Enum.GetValues(typeof(RotationPlugin)).Cast<RotationPlugin>().Reverse())
                         using (rotationPlugin.HasFlag(RotationPlugin.All) ? (IDisposable?) null : ImGuiHelper.RequiresPlugin(rotationPlugin switch
@@ -729,8 +729,9 @@ public static class ConfigTab
                                    RotationPlugin.WrathCombo => ExternalPlugin.WrathCombo,
                                    _ => throw new ArgumentOutOfRangeException()
                                }, "RotationPluginSelection", inline: true))
+                        using (ImRaii.Disabled(rotationPlugin is RotationPlugin.BossMod && BossModHelper.UseReborn))
                         {
-                            if (ImGui.Selectable(rotationPlugin.ToCustomString(), Configuration.DutyConfig.RotationPlugin == rotationPlugin, ImGuiSelectableFlags.AllowItemOverlap))
+                            if (ImGui.Selectable(rotationPlugin.ToCustomString(), BossModHelper.RotationPlugin == rotationPlugin, ImGuiSelectableFlags.AllowItemOverlap))
                             {
                                 Configuration.DutyConfig.RotationPlugin = rotationPlugin;
                                 ConfigurationProfileV2.Save();
@@ -744,7 +745,7 @@ public static class ConfigTab
 
             if (Configuration.DutyConfig.AutoManageRotationPluginState)
             {
-                if (Configuration.DutyConfig.RotationPlugin is RotationPlugin.WrathCombo or RotationPlugin.All && Wrath_IPCSubscriber.IsEnabled)
+                if (BossModHelper.RotationPlugin is RotationPlugin.WrathCombo or RotationPlugin.All && Wrath_IPCSubscriber.IsEnabled)
                     using (ImGuiHelper.RequiresPlugin(ExternalPlugin.WrathCombo, "WrathConfig", write: false))
                     {
                         ImGui.Indent();
@@ -810,7 +811,7 @@ public static class ConfigTab
                         ImGui.Unindent();
                     }
 
-                if (Configuration.DutyConfig.RotationPlugin is RotationPlugin.RotationSolverReborn or RotationPlugin.All && RSR_IPCSubscriber.IsEnabled)
+                if (BossModHelper.RotationPlugin is RotationPlugin.RotationSolverReborn or RotationPlugin.All && RSR_IPCSubscriber.IsEnabled)
                     using (ImGuiHelper.RequiresPlugin(ExternalPlugin.RotationSolverReborn, "RSRConfig", write: false))
                     {
                         ImGui.Indent();
@@ -889,6 +890,31 @@ public static class ConfigTab
 
             ImGuiComponents.HelpMarker(Loc.Get("ConfigTab.Duty.AutoManageBMAIHelp"));
 
+            using (ImRaii.Disabled(!Configuration.DutyConfig.AutoManageBossModAISettings))
+            {
+                ImGui.SameLine(0, 5);
+                ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X / 3 * 2);
+                if (ImGui.BeginCombo("##BossModPluginSelection", Configuration.DutyConfig.BossModPlugin.ToCustomString()))
+                {
+                    foreach (BossModPlugin bossModPlugin in Enum.GetValues<BossModPlugin>())
+                        using (bossModPlugin is BossModPlugin.Auto ? (IDisposable?) null : ImGuiHelper.RequiresPlugin(bossModPlugin switch
+                               {
+                                   BossModPlugin.BossMod => ExternalPlugin.BossMod,
+                                   BossModPlugin.BossModReborn => ExternalPlugin.BossModReborn,
+                                   _ => throw new ArgumentOutOfRangeException()
+                               }, "BossModPluginSelection", inline: true))
+                        {
+                            if (ImGui.Selectable(bossModPlugin.ToCustomString(), Configuration.DutyConfig.BossModPlugin == bossModPlugin, ImGuiSelectableFlags.AllowItemOverlap))
+                            {
+                                Configuration.DutyConfig.BossModPlugin = bossModPlugin;
+                                ConfigurationProfileV2.Save();
+                            }
+                        }
+
+                    ImGui.EndCombo();
+                }
+            }
+
             if (Configuration.DutyConfig.AutoManageBossModAISettings)
             {
                 ImGui.Indent();
@@ -902,17 +928,20 @@ public static class ConfigTab
             
                 if (bmaiSettingHeaderSelected == true)
                 {
-                    if (ImGui.Button(Loc.Get("ConfigTab.Duty.BMAI.UpdatePresets")))
+                    if (!BossModHelper.UseReborn)
                     {
-                        BossMod_IPCSubscriber.RefreshPreset("AutoDuty", Resources.AutoDutyPreset);
-                        BossMod_IPCSubscriber.RefreshPreset("AutoDuty Passive", Resources.AutoDutyPassivePreset);
-                    }
+                        if (ImGui.Button(Loc.Get("ConfigTab.Duty.BMAI.UpdatePresets")))
+                        {
+                            BossModHelper.RefreshPreset("AutoDuty", Resources.AutoDutyPreset);
+                            BossModHelper.RefreshPreset("AutoDuty Passive", Resources.AutoDutyPassivePreset);
+                        }
 
-                    bool updatePresetsAutomatically = Configuration.DutyConfig.BossMod.UpdatePresetsAutomatically;
-                    if (ImGui.Checkbox(Loc.Get("ConfigTab.Duty.BMAI.UpdatePresetsAuto"), ref updatePresetsAutomatically))
-                    {
-                        Configuration.DutyConfig.BossMod.UpdatePresetsAutomatically = updatePresetsAutomatically;
-                        ConfigurationProfileV2.Save();
+                        bool updatePresetsAutomatically = Configuration.DutyConfig.BossMod.UpdatePresetsAutomatically;
+                        if (ImGui.Checkbox(Loc.Get("ConfigTab.Duty.BMAI.UpdatePresetsAuto"), ref updatePresetsAutomatically))
+                        {
+                            Configuration.DutyConfig.BossMod.UpdatePresetsAutomatically = updatePresetsAutomatically;
+                            ConfigurationProfileV2.Save();
+                        }
                     }
 
                     bool distanceToTargetRoleBased = Configuration.DutyConfig.BossMod.MaxDistanceToTargetRoleBased;

@@ -1,7 +1,9 @@
 ﻿using AutoDuty.Helpers;
 using AutoDuty.Managers;
 using Dalamud.Bindings.ImGui;
+using Dalamud.Interface.Colors;
 using ECommons.ImGuiMethods;
+using System;
 using System.Diagnostics;
 
 namespace AutoDuty.Windows
@@ -41,19 +43,18 @@ namespace AutoDuty.Windows
 
             int id = 0;
 
-            void PluginInstallLine(ExternalPlugin plugin, string message)
+            void PluginInstallLine(ExternalPlugin plugin, string message, ExternalPlugin alternative = ExternalPlugin.None, string? label = null)
             {
-                bool isReady = plugin == ExternalPlugin.BossMod ?
-                                   BossMod_IPCSubscriber.IsEnabled :
-                                   IPCSubscriber_Common.IsReady(plugin.GetExternalPluginData().name);
+                bool isReady  = IPCSubscriber_Common.IsReady(plugin.GetExternalPluginData().name);
+                bool isNeeded = !isReady && (alternative == ExternalPlugin.None || !IPCSubscriber_Common.IsReady(alternative.GetExternalPluginData().name));
 
-                if(!isReady)
+                if(isNeeded)
                     if (ImGui.Button($"{Loc.Get("InfoTab.Install")}##InstallExternalPlugin_{plugin}_{id++}"))
                         PluginInstaller.InstallPlugin(plugin);
 
                 ImGui.NextColumn();
                 ImGui.AlignTextToFramePadding();
-                ImGui.TextColored(isReady ? EzColor.Green : EzColor.Red, plugin.GetExternalPluginName());
+                ImGui.TextColored(isReady ? EzColor.Green : isNeeded ? EzColor.Red : ImGuiColors.DalamudGrey, label ?? plugin.GetExternalPluginName());
 
                 ImGui.NextColumn();
                 ImGui.AlignTextToFramePadding();
@@ -64,11 +65,14 @@ namespace AutoDuty.Windows
             ImGui.SetCursorPosX((ImGui.GetContentRegionAvail().X - ImGui.CalcTextSize(Loc.Get("InfoTab.RequiredPlugins")).X) / 2);
             ImGui.Text(Loc.Get("InfoTab.RequiredPlugins"));
 
+            string orBossModReborn = Loc.Get("InfoTab.OrPlugin", ExternalPlugin.BossModReborn.GetExternalPluginName());
+
             ImGui.Columns(3, "PluginInstallerRequired", false);
             ImGui.SetColumnWidth(0, 65);
-            ImGui.SetColumnWidth(1, 100);
+            ImGui.SetColumnWidth(1, Math.Max(100, ImGui.CalcTextSize(orBossModReborn).X + 20));
 
-            PluginInstallLine(ExternalPlugin.BossMod, Loc.Get("InfoTab.PluginDesc.BossModFights"));
+            PluginInstallLine(ExternalPlugin.BossMod,       Loc.Get("InfoTab.PluginDesc.BossModFights"), ExternalPlugin.BossModReborn);
+            PluginInstallLine(ExternalPlugin.BossModReborn, Loc.Get("InfoTab.PluginDesc.BossModFights"), ExternalPlugin.BossMod, orBossModReborn);
             PluginInstallLine(ExternalPlugin.vnav, Loc.Get("InfoTab.PluginDesc.VNavMovement"));
 
             ImGui.Columns(1);

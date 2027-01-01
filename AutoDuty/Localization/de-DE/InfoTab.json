@@ -9,6 +9,7 @@
     "PunishDiscord": "Punish-Discord",
     "Install": "Installieren",
     "RequiredPlugins": "Erforderliche Plugins",
+    "OrPlugin": "oder {0}",
     "CombatPlugins": "Kampf-Plugins",
     "CombatPluginsNote": "Darüber wird viel gestritten, such dir deinen Favoriten aus. Eingestellt wird er in den Einstellungen",
     "RecommendedPlugins": "Empfohlene Plugins",

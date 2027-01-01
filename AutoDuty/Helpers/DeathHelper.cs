@@ -51,7 +51,7 @@ namespace AutoDuty.Helpers
                         {
                             if (VNavmesh_IPCSubscriber.Path_IsRunning)
                                 VNavmesh_IPCSubscriber.Path_Stop();
-                            BossMod_IPCSubscriber.SetMovement(true);
+                            BossModHelper.SetMovement(true);
                             Plugin.Stage = Stage.Idle;
                             Plugin.Stage = Stage.Reading_Path;
                             break;
@@ -174,7 +174,7 @@ namespace AutoDuty.Helpers
             Svc.Framework.Update -= OnRevive;
             if (VNavmesh_IPCSubscriber.Path_IsRunning)
                 VNavmesh_IPCSubscriber.Path_Stop();
-            BossMod_IPCSubscriber.SetMovement(true);
+            BossModHelper.SetMovement(true);
             Plugin.Stage = Stage.Idle;
             Plugin.Stage = Stage.Reading_Path;
             ADLogging.Debug("DeathHelper - Player is Alive, and we are done with Revived Actions, changing state to Alive");

@@ -304,7 +304,8 @@ public class ConfigurationProfileV2
             public RotationSolverRebornIPC.TargetingType     TargetingTypeNonTank { get; set; } = RotationSolverRebornIPC.TargetingType.LowHP;
         }
 
-        public bool AutoManageBossModAISettings { get; set; } = true;
+        public bool          AutoManageBossModAISettings { get; set; } = true;
+        public BossModPlugin BossModPlugin               { get; set; } = BossModPlugin.Auto;
 
         public BossModConfig BossMod { get; set; } = new();
 

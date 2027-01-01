@@ -52,7 +52,7 @@
         "TargetingNonTank": "ターゲット | 非タンク: "
       },
       "AutoManageBMAI": "BossMod AI設定を自動管理",
-      "AutoManageBMAIHelp": "各コンテンツ開始時にAutoDutyがBMAIと設定したオプションを有効化します。",
+      "AutoManageBMAIHelp": "各コンテンツ開始時にAutoDutyがBMAIと設定したオプションを有効化します。\n*Auto：有効なBossModを使用します。両方が有効な場合は通常のBossModを優先します",
       "BMAI": {
         "Header": "> BMAI 設定 <",
         "UpdatePresets": "プリセット更新",

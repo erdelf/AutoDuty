@@ -52,7 +52,7 @@
         "TargetingNonTank": "Ciblage | Non-Tank : "
       },
       "AutoManageBMAI": "Gérer automatiquement les paramètres BMAI de BossMod",
-      "AutoManageBMAIHelp": "AutoDuty activera BMAI et les options que vous configurez au début de chaque mission.",
+      "AutoManageBMAIHelp": "AutoDuty activera BMAI et les options que vous configurez au début de chaque mission.\n*Auto utilisera le BossMod activé, en privilégiant le BossMod classique si les deux le sont",
       "BMAI": {
         "Header": "> Options de configuration BMAI <",
         "UpdatePresets": "Mettre à jour les préréglages",

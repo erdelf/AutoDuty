@@ -55,7 +55,7 @@
         "TargetingNonTank": "Targeting | Non-Tank: "
       },
       "AutoManageBMAI": "Auto Manage BossMod AI Settings",
-      "AutoManageBMAIHelp": "Autoduty will enable BMAI and any options you configure at the start of each duty.",
+      "AutoManageBMAIHelp": "Autoduty will enable BMAI and any options you configure at the start of each duty.\n*Auto will use whichever BossMod is enabled, preferring regular BossMod if both are",
       "BMAI": {
         "Header": "> BMAI Config Options <",
         "UpdatePresets": "Update Presets",

@@ -161,6 +161,7 @@ namespace AutoDuty.Data
                 {
                     ExternalPlugin.vnav => (@"https://puni.sh/api/repository/veyn", "vnavmesh"),
                     ExternalPlugin.BossMod => (@"https://puni.sh/api/repository/veyn", "BossMod"),
+                    ExternalPlugin.BossModReborn => (@"https://raw.githubusercontent.com/FFXIV-CombatReborn/CombatRebornRepo/main/pluginmaster.json", "BossModReborn"),
                     ExternalPlugin.Avarice => (@"https://love.puni.sh/ment.json", "Avarice"),
                     ExternalPlugin.RotationSolverReborn => (@"https://raw.githubusercontent.com/FFXIV-CombatReborn/CombatRebornRepo/main/pluginmaster.json", "RotationSolver"),
                     ExternalPlugin.WrathCombo => (@"https://love.puni.sh/ment.json", "WrathCombo"),
@@ -180,6 +181,7 @@ namespace AutoDuty.Data
                 {
                     ExternalPlugin.vnav => "vnavmesh",
                     ExternalPlugin.BossMod => "Boss Mod",
+                    ExternalPlugin.BossModReborn => "BossMod Reborn",
                     ExternalPlugin.Avarice => "Avarice",
                     ExternalPlugin.RotationSolverReborn => "Rotation Solver Reborn",
                     ExternalPlugin.WrathCombo => "Wrath Combo",

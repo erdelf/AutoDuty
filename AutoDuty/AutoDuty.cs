@@ -163,7 +163,7 @@ public sealed class AutoDuty : IDalamudPlugin
                                                    () => !Svc.Condition[ConditionFlag.BetweenAreas] && !Svc.Condition[ConditionFlag.BetweenAreas51] && !Svc.Condition[ConditionFlag.Jumping61]);
                     break;
                 case Stage.Waiting_For_Combat:
-                    BossMod_IPCSubscriber.SetRange(Configuration.DutyConfig.BossMod.MaxDistanceToTargetFloat);
+                    BossModHelper.SetRange(Configuration.DutyConfig.BossMod.MaxDistanceToTargetFloat);
                     break;
                 case Stage.Reading_Path:
                     if (field is not Stage.Waiting_For_Combat and not Stage.Revived and not Stage.Looping and not Stage.Idle)
@@ -1489,7 +1489,7 @@ public sealed class AutoDuty : IDalamudPlugin
                     ADLogging.Debug($"Using Stuck Return Action");
                     if (ActionManager.Instance()->GetActionStatus(ActionType.Action, 6) == 0)
                     {
-                        BossMod_IPCSubscriber.SetMovement(false);
+                        BossModHelper.SetMovement(false);
                         this.SetRotationPluginSettings(false, false, true);
                         ActionManager.Instance()->UseAction(ActionType.Action, 6); // Chat.ExecuteCommand("/return");
                         SchedulerHelper.ScheduleAction("StuckHelperReturnInsurance", () =>
@@ -1574,7 +1574,7 @@ public sealed class AutoDuty : IDalamudPlugin
 
         
         if (ReflectionHelper.Avarice_Reflection.PositionalChanged(out Positional positional))
-            BossMod_IPCSubscriber.SetPositional(positional);
+            BossModHelper.SetPositional(positional);
 
         if (this.pathAction.Name.Equals("Boss") && this.pathAction.Position != Vector3.Zero && ObjectHelper.GetDistanceToPlayer(this.pathAction.Position) < 50)
         {
@@ -1641,12 +1641,12 @@ public sealed class AutoDuty : IDalamudPlugin
                     if (enemyCount > 2)
                     {
                         ADLogging.Debug($"Changing MaxDistanceToTarget to {Configuration.DutyConfig.BossMod.MaxDistanceToTargetAoEFloat}, because enemy count = {enemyCount}");
-                        BossMod_IPCSubscriber.SetRange(Configuration.DutyConfig.BossMod.MaxDistanceToTargetAoEFloat);
+                        BossModHelper.SetRange(Configuration.DutyConfig.BossMod.MaxDistanceToTargetAoEFloat);
                     }
                     else
                     {
                         ADLogging.Debug($"Changing MaxDistanceToTarget to {Configuration.DutyConfig.BossMod.MaxDistanceToTargetFloat}, because enemy count = {enemyCount}");
-                        BossMod_IPCSubscriber.SetRange(Configuration.DutyConfig.BossMod.MaxDistanceToTargetFloat);
+                        BossModHelper.SetRange(Configuration.DutyConfig.BossMod.MaxDistanceToTargetFloat);
                     }
                 }
             }
@@ -1657,7 +1657,7 @@ public sealed class AutoDuty : IDalamudPlugin
         }
         else if (!PlayerHelper.InCombat && !VNavmesh_IPCSubscriber.SimpleMove_PathfindInProgress)
         {
-            BossMod_IPCSubscriber.SetRange(Configuration.DutyConfig.BossMod.MaxDistanceToTargetFloat);
+            BossModHelper.SetRange(Configuration.DutyConfig.BossMod.MaxDistanceToTargetFloat);
 
             VNavmesh_IPCSubscriber.Path_Stop();
             this.Stage = Stage.Reading_Path;
@@ -1722,8 +1722,8 @@ public sealed class AutoDuty : IDalamudPlugin
 
         if (Configuration is { DutyConfig: { AutoManageBossModAISettings: true, BossMod.UpdatePresetsAutomatically: true }})
         {
-            BossMod_IPCSubscriber.RefreshPreset("AutoDuty",         Resources.AutoDutyPreset);
-            BossMod_IPCSubscriber.RefreshPreset("AutoDuty Passive", Resources.AutoDutyPassivePreset);
+            BossModHelper.RefreshPreset("AutoDuty",         Resources.AutoDutyPreset);
+            BossModHelper.RefreshPreset("AutoDuty Passive", Resources.AutoDutyPassivePreset);
         }
 
         if (Configuration.DutyConfig.AutoManageBossModAISettings) 
@@ -1768,7 +1768,7 @@ public sealed class AutoDuty : IDalamudPlugin
                 if (Configuration is { DutyConfig: { AutoManageRotationPluginState: true, UsingAlternativeRotationPlugin: false } })
                     this.SetRotationPluginSettings(false);
                 if (Configuration.DutyConfig.AutoManageBossModAISettings)
-                    BossMod_IPCSubscriber.DisablePresets();
+                    BossModHelper.DisablePresets();
             }
         }
         else
@@ -1816,7 +1816,7 @@ public sealed class AutoDuty : IDalamudPlugin
             YesAlready_IPCSubscriber.SetState(on);
         }
 
-        BossMod_IPCSubscriber.SetBasicSettings(on);
+        BossModHelper.SetBasicSettings(on);
     }
 
     internal void SetRotationPluginSettings(bool on, bool ignoreConfig = false, bool ignoreTimer = false)
@@ -1868,20 +1868,20 @@ public sealed class AutoDuty : IDalamudPlugin
 
         bool? EnableBM(bool active, bool rotation)
         {
-            if (BossMod_IPCSubscriber.IsEnabled)
+            if (BossModHelper.IsEnabled)
             {
                 if (active)
                 {
-                    BossMod_IPCSubscriber.SetRange(Configuration.DutyConfig.BossMod.MaxDistanceToTargetFloat);
+                    BossModHelper.SetRange(Configuration.DutyConfig.BossMod.MaxDistanceToTargetFloat);
                     if (rotation)
-                        BossMod_IPCSubscriber.SetPreset("AutoDuty", Resources.AutoDutyPreset);
+                        BossModHelper.SetPreset("AutoDuty", Resources.AutoDutyPreset);
                     else if (Configuration.DutyConfig.AutoManageBossModAISettings)
-                        BossMod_IPCSubscriber.SetPreset("AutoDuty Passive", Resources.AutoDutyPassivePreset);
+                        BossModHelper.SetPreset("AutoDuty Passive", Resources.AutoDutyPassivePreset);
                     return true;
                 }
                 else if (!rotation || Configuration.DutyConfig.AutoManageBossModAISettings)
                 {
-                    BossMod_IPCSubscriber.DisablePresets();
+                    BossModHelper.DisablePresets();
                     return true;
                 }
                 return false;
@@ -1891,17 +1891,19 @@ public sealed class AutoDuty : IDalamudPlugin
 
         bool act = on;
 
-        bool  wrathEnabled = Configuration is { DutyConfig.RotationPlugin: RotationPlugin.WrathCombo or RotationPlugin.All, Meta.DutyModeEnum: not DutyMode.NoviceHall };
+        RotationPlugin rotationPlugin = BossModHelper.RotationPlugin;
+
+        bool  wrathEnabled = rotationPlugin is RotationPlugin.WrathCombo or RotationPlugin.All && Configuration.Meta.DutyModeEnum is not DutyMode.NoviceHall;
         bool? wrath        = EnableWrath(on && wrathEnabled);
         if (on && wrathEnabled && wrath.HasValue)
             act = !wrath.Value;
         
-        bool  rsrEnabled = Configuration is { DutyConfig.RotationPlugin: RotationPlugin.RotationSolverReborn or RotationPlugin.All, Meta.DutyModeEnum: not DutyMode.NoviceHall };
+        bool  rsrEnabled = rotationPlugin is RotationPlugin.RotationSolverReborn or RotationPlugin.All && Configuration.Meta.DutyModeEnum is not DutyMode.NoviceHall;
         bool? rsr        = EnableRSR(act && on && rsrEnabled);
         if (on && rsrEnabled && rsr.HasValue) 
             act = !rsr.Value;
 
-        EnableBM(on, act && (Configuration.DutyConfig.RotationPlugin is RotationPlugin.BossMod or RotationPlugin.All || Configuration.Meta.DutyModeEnum is DutyMode.NoviceHall));
+        EnableBM(on, act && !BossModHelper.UseReborn && (rotationPlugin is RotationPlugin.BossMod or RotationPlugin.All || Configuration.Meta.DutyModeEnum is DutyMode.NoviceHall));
     }
 
     internal static void SetBMSettings(bool defaults = false)
@@ -1917,8 +1919,8 @@ public sealed class AutoDuty : IDalamudPlugin
             Configuration.DutyConfig.BossMod.PositionalAvarice            = true;
         }
 
-        BossMod_IPCSubscriber.SetMovement(true);
-        BossMod_IPCSubscriber.SetRange(Configuration.DutyConfig.BossMod.MaxDistanceToTargetFloat);
+        BossModHelper.SetMovement(true);
+        BossModHelper.SetRange(Configuration.DutyConfig.BossMod.MaxDistanceToTargetFloat);
     }
 
     internal static void BMRoleChecks()
@@ -2030,10 +2032,10 @@ public sealed class AutoDuty : IDalamudPlugin
         if (!InDungeon && this.CurrentTerritoryContent != null) 
             this.GetJobAndLevelingCheck();
 
-        if (!PlayerHelper.IsValid || !BossMod_IPCSubscriber.IsEnabled || !VNavmesh_IPCSubscriber.IsEnabled)
+        if (!PlayerHelper.IsValid || !BossModHelper.IsEnabled || !VNavmesh_IPCSubscriber.IsEnabled)
             return;
 
-        if (!RSR_IPCSubscriber.IsEnabled && !BossMod_IPCSubscriber.IsEnabled && !Configuration.DutyConfig.UsingAlternativeRotationPlugin)
+        if (!RSR_IPCSubscriber.IsEnabled && !BossModHelper.IsEnabled && !Configuration.DutyConfig.UsingAlternativeRotationPlugin)
             return;
 
         if (this.currentTerritoryType == 0 && Svc.ClientState.TerritoryType != 0 && InDungeon) this.ClientState_TerritoryChanged(Svc.ClientState.TerritoryType);
@@ -2048,7 +2050,7 @@ public sealed class AutoDuty : IDalamudPlugin
                                                                                                                           }
                                                                                                                       })) != null)
         {
-            BossMod_IPCSubscriber.SetRange(30f);
+            BossModHelper.SetRange(30f);
             ObjectHelper.InteractWithObject(this.treasureCofferGameObject, false);
         }
 
@@ -2121,7 +2123,7 @@ public sealed class AutoDuty : IDalamudPlugin
             get;
             set
             {
-                BossMod_IPCSubscriber.StayCloseToTank(value);
+                BossModHelper.StayCloseToTank(value);
                 field = value;
             }
         } = true;
@@ -2172,7 +2174,7 @@ public sealed class AutoDuty : IDalamudPlugin
         if (!InDungeon) 
             this.currentLoop = 0;
         if (Configuration.DutyConfig.AutoManageBossModAISettings) 
-            BossMod_IPCSubscriber.DisablePresets();
+            BossModHelper.DisablePresets();
 
         this.actions?.Rotation(true, false);
 

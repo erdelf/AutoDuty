@@ -53,7 +53,7 @@
         "TargetingNonTank": "타겟팅 | 비탱커: "
       },
       "AutoManageBMAI": "BossMod AI 설정 자동 관리",
-      "AutoManageBMAIHelp": "각 임무 시작 시 AutoDuty가 BMAI와 설정한 옵션을 활성화합니다.",
+      "AutoManageBMAIHelp": "각 임무 시작 시 AutoDuty가 BMAI와 설정한 옵션을 활성화합니다.\n*Auto는 활성화된 BossMod를 사용하며, 둘 다 활성화된 경우 일반 BossMod를 우선합니다",
       "BMAI": {
         "Header": "> BMAI 설정 <",
         "UpdatePresets": "프리셋 업데이트",

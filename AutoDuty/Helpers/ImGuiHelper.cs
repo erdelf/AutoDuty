@@ -173,7 +173,7 @@ namespace AutoDuty.Helpers
 
             ExternalPlugin[] pluginsArray = plugins.GetFlags();
 
-            if (pluginsArray.All(plugin => IPCSubscriber_Common.IsReady(plugin.GetExternalPluginData().name) || (plugin == ExternalPlugin.BossMod && IPCSubscriber_Common.IsReady("BossModReborn"))))
+            if (pluginsArray.All(plugin => IPCSubscriber_Common.IsReady(plugin.GetExternalPluginData().name)))
             {
                 return new EndUnconditionally(() =>
                                               {

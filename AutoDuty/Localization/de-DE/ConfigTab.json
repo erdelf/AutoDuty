@@ -55,7 +55,7 @@
         "TargetingNonTank": "Zielauswahl | Kein Verteidiger: "
       },
       "AutoManageBMAI": "BossMod-AI-Einstellungen automatisch verwalten",
-      "AutoManageBMAIHelp": "AutoDuty aktiviert BMAI und alle von dir eingestellten Optionen zu Beginn jedes Inhalts.",
+      "AutoManageBMAIHelp": "AutoDuty aktiviert BMAI und alle von dir eingestellten Optionen zu Beginn jedes Inhalts.\n*Auto verwendet das jeweils aktivierte BossMod und bevorzugt das reguläre BossMod, wenn beide aktiviert sind",
       "BMAI": {
         "Header": "> BMAI-Optionen <",
         "UpdatePresets": "Presets aktualisieren",

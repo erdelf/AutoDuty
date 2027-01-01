@@ -22,6 +22,7 @@ using ECommons.IPC.Subscribers.RotationSolverReborn;
 using ECommons.IPC.Subscribers.Skippy;
 using Helpers;
 using Logging;
+using Newtonsoft.Json;
 using WrathCombo.API;
 using WrathCombo.API.Enum;
 
@@ -64,8 +65,7 @@ internal static class AutoRetainer_IPCSubscriber
 
 internal static class BossMod_IPCSubscriber
 {
-    internal static bool IsEnabled => IPCSubscriber_Common.IsReady("BossMod") || IPCSubscriber_Common.IsReady("BossModReborn");
-    internal static bool IsRebornEnabled => BossModReborn.Available;
+    internal static bool IsEnabled => IPCSubscriber_Common.IsReady("BossMod");
 
     public static bool HasModuleByDataId(uint id) => BossMod.HasModuleByDataId(id);
     public static void DisableModule(string moduleName, bool disable)
@@ -118,12 +118,6 @@ internal static class BossMod_IPCSubscriber
         if (!IsEnabled || !Configuration.DutyConfig.AutoManageBossModAISettings)
             return;
 
-        if (restore && BossModReborn.Available)
-        {
-            BossModReborn.Configuration_ClearTransient();
-            return;
-        }
-
         static string SaveKey(string[] cfg) => string.Join(".", cfg);
 
         void SetBossModConfig(string[] cfg, string value, bool save)
@@ -142,13 +136,6 @@ internal static class BossMod_IPCSubscriber
 
             if (RestoreValues.ContainsKey(saveKey))
                 return;
-
-
-            if (BossModReborn.Available)
-            {
-                BossModReborn.Configuration_SetTransient([.. cfg, value]);
-                return;
-            }
 
             RestoreValues[saveKey] = BossMod.Configuration(cfg, false)?.FirstOrDefault();
             BossMod.Configuration([..cfg, value], save);
@@ -207,6 +194,238 @@ internal static class BossMod_IPCSubscriber
             BossMod.Presets_AddTransientStrategy("AutoDuty",         "BossMod.Autorotation.MiscAI.StayCloseToPartyRole", "Role", role);
             BossMod.Presets_AddTransientStrategy("AutoDuty Passive", "BossMod.Autorotation.MiscAI.StayCloseToPartyRole", "Role", role);
         }
+    }
+}
+
+internal static class BossModReborn_IPCSubscriber
+{
+    private sealed record ModuleInfo(string Type, uint PrimaryActorOID);
+
+    private const string Owner = "AutoDuty";
+
+    private static readonly (string path, string value)[] BasicSettings =
+    [
+        ("actions.tweaks.PreventMovingWhileCasting", "true"),
+        ("actions.tweaks.GTMode",                    "AtTarget"),
+        ("actions.tweaks.DashSafety",                "true"),
+        ("actions.tweaks.DashSafetyExtra",           "true"),
+        ("bossmodules.AllowAutomaticActions",        "true")
+    ];
+
+    private static readonly (string path, string value)[] AutomovementSettings =
+    [
+        ("ai.MovementMode",         "Full"),
+        ("ai.ForbidMovement",       "false"),
+        ("ai.StayNearTarget",       "true"),
+        ("ai.StayNearTargetRange",  "1"),
+        ("ai.AlwaysGoToPositional", "true"),
+        ("ai.DesiredPositional",    "Any"),
+        ("ai.PositionalEdgeBuffer", "None"),
+        ("ai.StayNearRole",         "None"),
+        ("ai.StayNearRoleRange",    "20"),
+        ("ai.StayInLeylines",       "true"),
+        ("ai.CastHandling",         "Leeway"),
+        ("ai.OverridePlanDefaults", "true"),
+        ("ai.PickTargets",          "true"),
+        ("ai.UptimeRange",          "Any"),
+        ("ai.IgnoreSpecialModes",   "false"),
+        ("ai.SeparateDodgeDelay",   "false"),
+        ("ai.MoveToFixedSpot",      "false"),
+        ("ai.LooseFollow",          "false"),
+        ("ai.AutoTarget",           "false"),
+        ("ai.OpenTreasure",         "false"),
+        ("ai.FateHelper",           "false"),
+        ("ai.HotkeyOverrides",      "[]")
+    ];
+
+    private static readonly Dictionary<string, uint> BossModModuleIds = new()
+    {
+        ["BossMod.Dawntrail.Variant.V01NMerchantsTale.V07NStonePuppet.V07NStonePuppet"] = 0x4ABC,
+        ["BossMod.Dawntrail.Variant.V01NMerchantsTale.V08NYawningMaw.V08NYawningMaw"]   = 0x4AB2
+    };
+
+    private static readonly HashSet<uint> DisabledModules = [];
+
+    private static readonly Dictionary<string, string> CurrentSettings = [];
+
+    private static bool settingsActive;
+    private static bool enabledAutomovement;
+
+    [EzIPC]                                 private static Func<(int Major, int Minor)>       ApiVersion { get; set; }
+    [EzIPC]                                 public  static Func<uint, bool>                   HasModuleByDataId { get; set; }
+    [EzIPC("Modules.GetAll")]               private static Func<string>                       Modules_GetAll { get; set; }
+    [EzIPC("Modules.SetEnabled")]           private static Func<uint, bool, bool>             Modules_SetEnabled { get; set; }
+    [EzIPC("Config.SetTemporary")]          private static Func<string, string, string, bool> Config_SetTemporary { get; set; }
+    [EzIPC("Config.ClearTemporary")]        private static Func<string, int>                  Config_ClearTemporary { get; set; }
+    [EzIPC("Config.ClearTemporarySetting")] private static Func<string, string, bool>         Config_ClearTemporarySetting { get; set; }
+    [EzIPC("AI.IsEnabled")]                 private static Func<bool>                         AI_IsEnabled { get; set; }
+    [EzIPC("AI.SetEnabled")]                private static Func<bool, bool>                   AI_SetEnabled { get; set; }
+
+    static BossModReborn_IPCSubscriber() =>
+        EzIPC.Init(typeof(BossModReborn_IPCSubscriber), "BossModReborn", SafeWrapper.IPCException);
+
+    internal static bool IsEnabled => IPCSubscriber_Common.IsReady("BossModReborn");
+
+    public static void DisableModule(string moduleName, bool disable)
+    {
+		if (!Configuration.DutyConfig.AutoManageBossModAISettings)
+		{
+			return;
+		}
+
+		if (FindModuleId(moduleName) is not { } id || !Modules_SetEnabled(id, !disable))
+        {
+            ADLogging.Warning($"BossModReborn has no module matching: {moduleName}");
+            return;
+        }
+
+        ADLogging.Debug($"BossModReborn Disabling Module: {moduleName}, Disable: {disable}");
+		if (disable)
+		{
+			DisabledModules.Add(id);
+		}
+		else
+		{
+			DisabledModules.Remove(id);
+		}
+	}
+
+    private static uint? FindModuleId(string moduleName)
+    {
+		if (BossModModuleIds.TryGetValue(moduleName, out uint id))
+		{
+			return id;
+		}
+
+		if (Modules_GetAll() is { } modules)
+		{
+			foreach (ModuleInfo module in JsonConvert.DeserializeObject<ModuleInfo[]>(modules))
+			{
+				if (module.Type == moduleName)
+				{
+					return module.PrimaryActorOID;
+				}
+			}
+		}
+
+		return null;
+    }
+
+    public static void Activate()
+    {
+		if (!Configuration.DutyConfig.AutoManageBossModAISettings || ApiVersion().Major < 1)
+		{
+			return;
+		}
+
+		bool enabled = AI_IsEnabled();
+		if (!settingsActive || !enabled)
+		{
+			ADLogging.Debug("BossModReborn Applying Automovement Settings");
+			settingsActive = true;
+			Apply(AutomovementSettings);
+
+			foreach ((string path, string value) in CurrentSettings)
+			{
+				Config_SetTemporary(Owner, path, value);
+			}
+		}
+
+		if (!enabled && AI_SetEnabled(true))
+		{
+			ADLogging.Debug("BossModReborn Enabling Automovement");
+			enabledAutomovement = true;
+		}
+    }
+
+    public static void Deactivate()
+    {
+		if (enabledAutomovement)
+		{
+			ADLogging.Debug("BossModReborn Disabling Automovement");
+			enabledAutomovement = false;
+			AI_SetEnabled(false);
+		}
+
+		if (settingsActive)
+		{
+			ADLogging.Debug("BossModReborn Clearing Automovement Settings");
+			settingsActive = false;
+
+			foreach ((string path, string _) in AutomovementSettings)
+			{
+				Config_ClearTemporarySetting(Owner, path);
+			}
+		}
+    }
+
+    public static void SetBasicSettings(bool restore)
+    {
+        if (restore)
+        {
+            Deactivate();
+            Config_ClearTemporary(Owner);
+            CurrentSettings.Clear();
+
+			foreach (uint id in DisabledModules)
+			{
+				Modules_SetEnabled(id, true);
+			}
+
+			DisabledModules.Clear();
+            return;
+        }
+
+		if (!Configuration.DutyConfig.AutoManageBossModAISettings)
+		{
+			return;
+		}
+
+		if (ApiVersion().Major < 1)
+        {
+            ADLogging.Warning("BossModReborn is loaded but does not provide the BossModReborn IPC, AutoDuty can not control it until it is updated");
+            return;
+        }
+
+		Apply(BasicSettings);
+	}
+
+    private static void Apply((string path, string value)[] settings)
+    {
+		foreach ((string path, string value) in settings)
+		{
+			if (!Config_SetTemporary(Owner, path, value))
+			{
+				ADLogging.Warning($"BossModReborn rejected setting {path} = {value}");
+			}
+		}
+    }
+
+    public static void SetRange(float range) =>
+        Set("ai.StayNearTargetRange", MathF.Round(Math.Clamp(range, 1f, 30f), 1).ToString(CultureInfo.InvariantCulture));
+
+    public static void SetMovement(bool on) =>
+        Set("ai.ForbidMovement", on ? "false" : "true");
+
+    public static void SetPositional(Positional positional) =>
+        Set("ai.DesiredPositional", positional.ToString());
+
+    public static void StayCloseToTank(bool close) =>
+        Set("ai.StayNearRole", close ? nameof(Enums.Role.Tank) : "None");
+
+    private static void Set(string path, string value)
+    {
+		if (!Configuration.DutyConfig.AutoManageBossModAISettings)
+		{
+			return;
+		}
+
+		CurrentSettings[path] = value;
+		if (settingsActive)
+		{
+			bool accepted = Config_SetTemporary(Owner, path, value);
+			ADLogging.Debug($"BossModReborn Setting {path} to {value}: {accepted}");
+		}
     }
 }
 
